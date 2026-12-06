@@ -1,7 +1,7 @@
 {
-  "name": "Guaguas (uso personal)",
+  "name": "Guaguas (no oficial)",
   "short_name": "Guaguas",
-  "description": "Planificador personal de guaguas de Gran Canaria con horarios programados, sin conexión.",
+  "description": "Planificador de guaguas de Las Palmas de Gran Canaria (Guaguas Municipales) con horarios programados, sin conexión. No oficial.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",

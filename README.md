@@ -2,6 +2,8 @@
 
 A trip planner for the city buses of Las Palmas de Gran Canaria (**Guaguas Municipales**). It is an offline-first **PWA**: the whole timetable, the walking network and the base map are downloaded once to the phone and every route is calculated on the device, with no backend. The data pipeline is in **Python**; the app is plain **JavaScript** with no framework and no npm dependencies.
 
+**Live demo:** https://ibraime.github.io/rutas-guaguas/ (best on a phone; the first visit downloads about 20 MB of timetables and map, then it works offline). In the info screen (ⓘ), "Ver demostración" replays a sample trip with live tracking.
+
 > **Unofficial project.** It is not related to Guaguas Municipales or to the Ayuntamiento de Las Palmas de Gran Canaria. It uses scheduled timetables only (no real-time data): check the official timetables at [guaguas.com](https://www.guaguas.com) before you travel.
 
 <p>
