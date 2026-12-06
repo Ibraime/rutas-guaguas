@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- CSP estricta: solo recursos propios, sin scripts ni estilos en línea, sin conexiones externas.
+     El servidor envía además la misma política (y frame-ancestors) como cabecera. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Guaguas</title>
+<meta name="theme-color" content="#1a73e8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono-32.png" type="image/png">
+<!-- Antes que los estilos y sin defer: aplica el tema elegido antes de pintar (sin destello) -->
+<script src="src/tema-inicio.js"></script>
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="estilos.css">
+<script type="module" src="src/app.js"></script>
+</head>
+<body>
+<header class="barra">
+  <button id="btn-atras" class="icono-btn" type="button" aria-label="Volver" hidden></button>
+  <h1 id="titulo">Guaguas</h1>
+  <button id="btn-tema" class="icono-btn" type="button"></button>
+  <button id="btn-fuentes" class="icono-btn" type="button" aria-label="Fuentes y fecha de los datos"></button>
+</header>
+
+<!-- Barra inferior fija: las 3 secciones -->
+<nav id="barra-inferior" class="barra-inferior" aria-label="Secciones">
+  <button type="button" data-seccion="inicio"><span>Buscar</span></button>
+  <button type="button" data-seccion="mapa"><span>Mapa</span></button>
+  <button type="button" data-seccion="favoritos"><span>Favoritos</span></button>
+</nav>
+
+<!-- Viaje en curso ("Avisarme" activado): lleva a su ruta desde cualquier pantalla -->
+<button id="viaje-en-curso" class="viaje-en-curso" type="button" hidden></button>
+
+<main>
+  <!-- Pantalla principal: formulario + resultados -->
+  <section id="vista-inicio">
+    <form id="formulario" class="tarjeta formulario" autocomplete="off" novalidate>
+      <button type="button" id="btn-ir-casa" class="chip-accion ir-casa" hidden>Ir a casa</button>
+      <div class="lugares">
+        <div class="campo-lugar">
+          <label for="origen">Origen</label>
+          <div class="fila-entrada">
+            <input id="origen" type="search" placeholder="Parada o sitio de salida" enterkeyhint="search" spellcheck="false">
+            <button type="button" class="enlace-btn" data-lista="origen">Por línea</button>
+          </div>
+          <div class="acciones-lugar">
+            <button type="button" class="chip-accion" id="btn-ubicacion" aria-label="Mi ubicación como origen" title="Mi ubicación">Mi ubicación</button>
+            <button type="button" class="chip-accion" data-casa="origen" aria-label="Casa como origen" title="Casa" hidden>Casa</button>
+            <button type="button" class="chip-accion" data-guardar="origen" hidden>Guardar</button>
+          </div>
+          <ul id="sug-origen" class="sugerencias" hidden></ul>
+        </div>
+        <button id="btn-intercambiar" class="icono-btn intercambiar" type="button" aria-label="Intercambiar origen y destino"></button>
+        <div class="campo-lugar">
+          <label for="destino">Destino</label>
+          <div class="fila-entrada">
+            <input id="destino" type="search" placeholder="Parada o sitio de llegada" enterkeyhint="search" spellcheck="false">
+            <button type="button" class="enlace-btn" data-lista="destino">Por línea</button>
+          </div>
+          <div class="acciones-lugar">
+            <button type="button" class="chip-accion" data-casa="destino" aria-label="Casa como destino" title="Casa" hidden>Casa</button>
+            <button type="button" class="chip-accion" data-guardar="destino" hidden>Guardar</button>
+          </div>
+          <ul id="sug-destino" class="sugerencias" hidden></ul>
+        </div>
+      </div>
+      <div class="fila-fecha">
+        <label>Fecha <input id="fecha" type="date" required></label>
+        <label>Salida <button id="hora" type="button" class="campo-hora" aria-haspopup="dialog"></button></label>
+        <button id="btn-ahora" type="button" class="enlace-btn">Ahora</button>
+      </div>
+      <details id="opciones" class="opciones">
+        <summary>Opciones</summary>
+        <label>Trasbordos como máximo
+          <select id="op-trasbordos"><option value="2" selected>2</option><option value="1">1</option><option value="0">0 (solo directas)</option></select>
+        </label>
+        <label>Minutos andando por tramo como máximo
+          <select id="op-andar"><option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20" selected>20</option><option value="25">25</option><option value="30">30</option></select>
+        </label>
+        <!-- El planificador admite varias compañías; esta versión solo tiene datos de Guaguas Municipales -->
+        <label hidden>Compañía
+          <select id="op-operador"><option value="ambos" selected>Guaguas Municipales</option></select>
+        </label>
+      </details>
+      <button id="btn-buscar" class="primario" type="submit" disabled>Cargando datos…</button>
+    </form>
+
+    <div id="estado" class="estado" role="status" aria-live="polite"></div>
+
+    <section id="resultados" hidden>
+      <div id="avisos"></div>
+      <div class="cabecera-resultados">
+        <p id="resumen-resultados"></p>
+        <div class="orden" role="radiogroup" aria-label="Ordenar por">
+          <button type="button" class="chip-orden" data-orden="llegada" aria-pressed="true">Llegada</button>
+          <button type="button" class="chip-orden" data-orden="trasbordos" aria-pressed="false">Menos trasbordos</button>
+          <button type="button" class="chip-orden" data-orden="andar" aria-pressed="false">Menos andar</button>
+        </div>
+      </div>
+      <ol id="lista-rutas" class="lista-rutas"></ol>
+      <p id="nota-estimadas" class="nota" hidden>≈ hora estimada: el operador solo publica la salida desde la cabecera.</p>
+      <div id="sin-ruta" class="tarjeta" hidden>
+        <h2>Líneas de tu zona de origen que no salen</h2>
+        <p class="nota">Toca una para ver por qué.</p>
+        <div id="lineas-sin-ruta" class="chips"></div>
+      </div>
+      <form id="form-explicar" class="tarjeta explicar" autocomplete="off" novalidate>
+        <label for="linea-explicar">¿Por qué no sale la línea…?</label>
+        <div class="fila-entrada">
+          <input id="linea-explicar" type="text" placeholder="p. ej. 17 o L1" spellcheck="false">
+          <button type="submit" class="secundario">Ver</button>
+        </div>
+      </form>
+    </section>
+  </section>
+
+  <!-- Detalle de una ruta -->
+  <section id="vista-detalle" hidden></section>
+
+  <!-- Ruta en el mapa -->
+  <section id="vista-mapa" hidden>
+    <div id="mapa-error" class="aviso-fuerte" role="alert" hidden></div>
+    <div id="mapa-contenido"></div>
+  </section>
+
+  <!-- Favoritos: gestionar, exportar e importar -->
+  <section id="vista-favoritos" hidden></section>
+
+  <!-- Fuentes y fecha de los datos -->
+  <section id="vista-fuentes" hidden></section>
+</main>
+
+<!-- Elegir parada por línea -->
+<dialog id="dlg-lineas" class="dialogo">
+  <div class="dialogo-cabecera">
+    <button id="dlg-lineas-atras" class="icono-btn" type="button" aria-label="Volver" hidden></button>
+    <h2 id="dlg-lineas-titulo">Elige una línea</h2>
+    <button class="icono-btn cerrar" type="button" aria-label="Cerrar" data-cerrar></button>
+  </div>
+  <div id="dlg-lineas-cuerpo" class="dialogo-cuerpo"></div>
+</dialog>
+
+<!-- Nombre de un favorito (guardar o renombrar) -->
+<dialog id="dlg-nombre" class="dialogo">
+  <form id="form-nombre" autocomplete="off" novalidate>
+    <div class="dialogo-cabecera">
+      <h2 id="dlg-nombre-titulo">Guardar en favoritos</h2>
+    </div>
+    <div class="dialogo-cuerpo">
+      <label for="nombre-favorito">Nombre</label>
+      <input id="nombre-favorito" type="text" maxlength="200" spellcheck="false" required>
+      <p id="dlg-nombre-detalle" class="nota"></p>
+      <div class="botones-dialogo">
+        <button type="button" class="secundario" id="btn-nombre-cancelar">Cancelar</button>
+        <button type="submit" class="primario" id="btn-nombre-ok">Guardar</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- App nativa: ajustes del móvil para que los avisos lleguen con la pantalla bloqueada -->
+<dialog id="dlg-ajustes" class="dialogo">
+  <div class="dialogo-cabecera">
+    <h2>Avisos con la pantalla bloqueada</h2>
+    <button class="icono-btn cerrar" type="button" aria-label="Cerrar" data-cerrar></button>
+  </div>
+  <div class="dialogo-cuerpo">
+    <p>Para seguir tu viaje y avisarte con el móvil bloqueado o con otra app delante, la app necesita 3 cosas. Sin ellas, HyperOS puede cortarla a mitad de camino.</p>
+    <ol class="lista-ajustes">
+      <li><strong>Notificaciones</strong>: los avisos de bajada salen como notificación. <span id="aj-notif" class="aj-estado"></span>
+        <button type="button" class="secundario" id="aj-btn-notif">Permitir notificaciones</button></li>
+      <li><strong>Batería: «Sin restricciones»</strong>. En la pantalla que se abre, elige «Sin restricciones». <span id="aj-bateria" class="aj-estado"></span>
+        <button type="button" class="secundario" id="aj-btn-bateria">Abrir ajuste de batería</button></li>
+      <li><strong>Inicio automático</strong>: actívalo para «Guaguas» (HyperOS no dice si está activado).
+        <button type="button" class="secundario" id="aj-btn-inicio">Abrir inicio automático</button></li>
+    </ol>
+    <p class="nota">La ubicación se usa solo en el móvil y solo mientras sigues un viaje con «Avisarme». Puedes volver aquí desde la pantalla de información (i).</p>
+    <div class="botones-dialogo">
+      <button type="button" class="primario" id="aj-btn-hecho">Hecho</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Explicación de una línea -->
+<dialog id="dlg-explicar" class="dialogo">
+  <div class="dialogo-cabecera">
+    <h2>¿Por qué no sale?</h2>
+    <button class="icono-btn cerrar" type="button" aria-label="Cerrar" data-cerrar></button>
+  </div>
+  <div id="dlg-explicar-cuerpo" class="dialogo-cuerpo"></div>
+</dialog>
+</body>
+</html>

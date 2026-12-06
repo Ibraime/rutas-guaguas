@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medición del router</title>
+</head>
+<body>
+<pre id="salida">Midiendo…</pre>
+<script type="module">
+// Página de medición (herramienta, no es parte de la app): carga el paquete real en el
+// Web Worker, ejecuta las consultas de los casos de referencia y mide si la página se
+// bloquea (hueco máximo entre ticks de un temporizador de 10 ms). Para comparar, ejecuta
+// también la consulta más pesada en el hilo principal, sin Worker.
+import { ClienteRouter } from "../src/cliente.js";
+import { atender, cargar } from "../src/servicio.js";
+
+const BASE = "../../datos/app/";
+const salida = document.getElementById("salida");
+
+/**
+ * Mide el hueco máximo (ms) entre ticks de un temporizador mientras se ejecuta `fn`.
+ * @param {function(): Promise<any>} fn trabajo a medir.
+ * @returns {Promise<{ms: number, hueco: number, resultado: any}>}
+ */
+async function conHueco(fn) {
+  let ultimo = performance.now(), hueco = 0;
+  const id = setInterval(() => { const t = performance.now(); hueco = Math.max(hueco, t - ultimo); ultimo = t; }, 10);
+  const t0 = performance.now();
+  const resultado = await fn();
+  const ms = performance.now() - t0;
+  await new Promise((r) => setTimeout(r, 30)); // que el temporizador registre el último hueco
+  clearInterval(id);
+  return { ms, hueco, resultado };
+}
+
+const res = { navegador: navigator.userAgent, nucleos: navigator.hardwareConcurrency };
+try {
+  const cliente = new ClienteRouter(new URL("../src/worker.js", import.meta.url));
+  const carga = await conHueco(() => cliente.llamar("cargar", { base: new URL(BASE, location.href).href }));
+  res.carga = { total_ms: carga.ms, hueco_ms: carga.hueco, detalle: carga.resultado.ms };
+
+  const casos = (await (await fetch(BASE + "referencia/casos_reales.json")).json()).casos
+    .filter((c) => c.tipo === "plan" && c.entrada.origen.paradas);
+  const msg = (c) => ({ origen: { paradas: c.entrada.origen.paradas }, destino: { paradas: c.entrada.destino.paradas },
+    fecha: c.entrada.fecha, hora: c.entrada.hora, opciones: c.entrada.opciones });
+  // Igual que Python: salida, llegada, trasbordos y segundos andando de cada ruta, en el mismo orden
+  const coincide = (c, v) => JSON.stringify(v.itinerarios.map((it) => [it.salida, it.llegada, it.trasbordos, it.andando_s]))
+    === JSON.stringify(c.esperado.itinerarios.map((it) => { const t = it.tramos; return [t[0].salida, t[t.length - 1].llegada,
+      Math.max(0, t.filter((x) => x.tipo === "guagua").length - 1),
+      t.filter((x) => x.tipo === "andar").reduce((s, x) => s + x.llegada - x.salida, 0)]; }));
+  const medir = async (c) => {
+    const m = await conHueco(() => cliente.llamar("planificar", msg(c)));
+    return { id: c.id, ida_y_vuelta_ms: m.ms, calculo_ms: m.resultado.ms, hueco_ms: m.hueco, coincide: coincide(c, m.resultado) };
+  };
+  // San Telmo -> Faro: 1ª consulta en frío (JavaScript sin compilar) y 10 repeticiones
+  const st = casos.find((c) => c.id === "San Telmo-Faro");
+  salida.textContent = "San Telmo → Faro…";
+  res.san_telmo_frio = await medir(st);
+  res.san_telmo = [];
+  for (let i = 0; i < 10; i++) res.san_telmo.push(await medir(st));
+  res.consultas = [];
+  for (const c of casos) {
+    salida.textContent = `Consulta ${res.consultas.length + 1} de ${casos.length}…`;
+    res.consultas.push(await medir(c));
+  }
+
+  // Comparación: la consulta más lenta, en el hilo principal (sin Worker)
+  const lenta = res.consultas.reduce((a, b) => (b.calculo_ms > a.calculo_ms ? b : a));
+  const cLenta = casos.find((c) => c.id === lenta.id);
+  const [rj, rb] = await Promise.all([fetch(BASE + "red.json"), fetch(BASE + "red.bin.gz")]);
+  await cargar(await rj.json(), await rb.arrayBuffer());
+  const sin = await conHueco(async () => atender({ tipo: "planificar", ...msg(cLenta) }));
+  res.sin_worker = { id: lenta.id, ms: sin.ms, hueco_ms: sin.hueco };
+} catch (e) {
+  res.error = String(e?.stack ?? e);
+}
+if (!res.error) {
+  const v = res.san_telmo.map((x) => x.ida_y_vuelta_ms).sort((a, b) => a - b);
+  const max = Math.max(...v, res.san_telmo_frio.ida_y_vuelta_ms, ...res.consultas.map((x) => x.ida_y_vuelta_ms));
+  salida.textContent = `San Telmo → Faro\n  1ª consulta: ${Math.round(res.san_telmo_frio.ida_y_vuelta_ms)} ms\n` +
+    `  10 repeticiones: mediana ${Math.round((v[4] + v[5]) / 2)} ms, máximo ${Math.round(v[9])} ms\n` +
+    `Consulta más lenta de todas: ${Math.round(max)} ms\n` +
+    `Objetivo < 3000 ms: ${max < 3000 ? "CUMPLIDO" : "NO CUMPLIDO"}\n` +
+    `Rutas iguales que Python: ${res.consultas.filter((x) => x.coincide).length} de ${res.consultas.length}\n`;
+} else {
+  salida.textContent = res.error;
+}
+try {
+  const r = await fetch("/resultado", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(res) });
+  salida.append(r.ok ? "\nEnviado al PC. Ya puedes cerrar esta página." : `\nEl PC no aceptó el resultado (${r.status}).`);
+} catch (e) {
+  salida.append(`\nNo se pudo enviar al PC: ${e.message}`);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+fecha,ambito,descripcion,operador,fuente
+# 2026-01-01 ya está en calendar_dates: debe ignorarse aquí
+2026-01-01,nacional,Año Nuevo,ambos,test
+2027-01-06,nacional,Epifanía,ambos,test
+2027-02-02,local,Solo Global,global,test

@@ -1,0 +1,276 @@
+{
+ "formato": 1,
+ "paquete_sha256": "a23e35515b3556557bb9070e3a1633acf61727071d60234c998c64c389c3be58",
+ "casos": [
+  {
+   "id": "A-D empate parada más cercana",
+   "tipo": "plan",
+   "descripcion": "2 paradas de L8 a la misma distancia: gana el stop_id menor",
+   "entrada": {
+    "origen": {
+     "paradas": [
+      0
+     ]
+    },
+    "destino": {
+     "paradas": [
+      3
+     ]
+    },
+    "fecha": "2026-11-24",
+    "hora": 28500,
+    "opciones": {},
+    "explicar": [
+     "L8"
+    ]
+   },
+   "esperado": {
+    "origen": {
+     "lat": 28.1,
+     "lon": -15.4,
+     "paradas": [
+      [
+       0,
+       0
+      ]
+     ],
+     "propias": [
+      0
+     ],
+     "lejos": [
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    "destino": {
+     "lat": 28.1,
+     "lon": -15.37,
+     "paradas": [
+      [
+       3,
+       0
+      ]
+     ],
+     "propias": [
+      3
+     ],
+     "lejos": [
+      [
+       3,
+       0
+      ]
+     ]
+    },
+    "modo": "parejas",
+    "ejecuciones": 10,
+    "lineas_origen": [
+     0,
+     2,
+     3
+    ],
+    "lineas_destino": [
+     1,
+     2,
+     4
+    ],
+    "itinerarios": [
+     {
+      "resumen": "L1 > L2 | 08:08-08:29 | trasb 1 | andar 0 s",
+      "solo_andando": false,
+      "linea_forzada": -1,
+      "tramos": [
+       {
+        "tipo": "guagua",
+        "desde": 0,
+        "hasta": 2,
+        "salida": 29280,
+        "llegada": 29880,
+        "ruta": 0,
+        "linea": 0,
+        "viaje": 1,
+        "dia": 0,
+        "pos_subida": 0,
+        "pos_bajada": 2
+       },
+       {
+        "tipo": "guagua",
+        "desde": 2,
+        "hasta": 3,
+        "salida": 30000,
+        "llegada": 30540,
+        "ruta": 1,
+        "linea": 1,
+        "viaje": 4,
+        "dia": 0,
+        "pos_subida": 0,
+        "pos_bajada": 1
+       }
+      ]
+     },
+     {
+      "resumen": "L3 | 08:02-08:50 | trasb 0 | andar 0 s",
+      "solo_andando": false,
+      "linea_forzada": -1,
+      "tramos": [
+       {
+        "tipo": "guagua",
+        "desde": 0,
+        "hasta": 3,
+        "salida": 28920,
+        "llegada": 31800,
+        "ruta": 2,
+        "linea": 2,
+        "viaje": 6,
+        "dia": 0,
+        "pos_subida": 0,
+        "pos_bajada": 1
+       }
+      ]
+     }
+    ],
+    "descartadas": [
+     {
+      "motivo": "andar",
+      "detalle": "un tramo andando de 51 min (máximo 20 min por tramo)",
+      "itinerario": {
+       "resumen": "andando | 07:55-08:46 | trasb 0 | andar 3061 s",
+       "firma": "andando",
+       "combinacion": [
+        "andando"
+       ],
+       "salida": 28500,
+       "llegada": 31561
+      },
+      "frente_a": null
+     },
+     {
+      "motivo": "duplicada",
+      "detalle": "mismos viajes que otra ruta",
+      "itinerario": {
+       "resumen": "L1 > L2 | 08:08-08:29 | trasb 1 | andar 0 s",
+       "firma": [
+        [
+         1,
+         0
+        ],
+        [
+         4,
+         0
+        ]
+       ],
+       "combinacion": [
+        0,
+        1
+       ],
+       "salida": 29280,
+       "llegada": 30540
+      },
+      "frente_a": {
+       "resumen": "L1 > L2 | 08:08-08:29 | trasb 1 | andar 0 s",
+       "firma": [
+        [
+         1,
+         0
+        ],
+        [
+         4,
+         0
+        ]
+       ],
+       "combinacion": [
+        0,
+        1
+       ],
+       "salida": 29280,
+       "llegada": 30540
+      }
+     },
+     {
+      "motivo": "duplicada",
+      "detalle": "mismos viajes que otra ruta",
+      "itinerario": {
+       "resumen": "L3 | 08:02-08:50 | trasb 0 | andar 0 s",
+       "firma": [
+        [
+         6,
+         0
+        ]
+       ],
+       "combinacion": [
+        2
+       ],
+       "salida": 28920,
+       "llegada": 31800
+      },
+      "frente_a": {
+       "resumen": "L3 | 08:02-08:50 | trasb 0 | andar 0 s",
+       "firma": [
+        [
+         6,
+         0
+        ]
+       ],
+       "combinacion": [
+        2
+       ],
+       "salida": 28920,
+       "llegada": 31800
+      }
+     },
+     {
+      "motivo": "dominada",
+      "detalle": "otra ruta sale igual o más tarde, llega igual o antes y no tiene más trasbordos ni más andar",
+      "itinerario": {
+       "resumen": "L4 > L5 | 08:01-08:40 | trasb 1 | andar 0 s",
+       "firma": [
+        [
+         7,
+         0
+        ],
+        [
+         8,
+         0
+        ]
+       ],
+       "combinacion": [
+        3,
+        4
+       ],
+       "salida": 28860,
+       "llegada": 31200
+      },
+      "frente_a": {
+       "resumen": "L1 > L2 | 08:08-08:29 | trasb 1 | andar 0 s",
+       "firma": [
+        [
+         1,
+         0
+        ],
+        [
+         4,
+         0
+        ]
+       ],
+       "combinacion": [
+        0,
+        1
+       ],
+       "salida": 29280,
+       "llegada": 30540
+      }
+     }
+    ],
+    "explicaciones": {
+     "L8": [
+      "Línea L8 (Mercado - Mercado):",
+      "  No pasa por el radio de origen (su parada más cercana, Mercado Dos, está a 2780 m en línea recta).",
+      "  No pasa por el radio de destino (su parada más cercana, Mercado Dos, está a 4048 m en línea recta).",
+      "  Solo podría ser la guagua del medio de un trayecto de 3, y ninguna ruta encontrada la usa."
+     ]
+    }
+   }
+  }
+ ]
+}

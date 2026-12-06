@@ -1,0 +1,14 @@
+stop_id,stop_name,stop_lat,stop_lon
+A,Plaza Ángel,28.1000,-15.4000
+B,Plaza Bravo,28.1000,-15.3900
+C,Cruce,28.1000,-15.3800
+D,Destino Final,28.1000,-15.3700
+F,Fuente,28.1100,-15.3900
+G,Glorieta Noche,28.1200,-15.4000
+H,Hospital Noche,28.1200,-15.3900
+P,Paseo,28.1300,-15.4000
+Q,Quiosco,28.1300,-15.3970
+Z,Parada Sin Viajes,28.2000,-15.5000
+M1,Mercado,28.1400,-15.4000
+M3,Mercado,28.1400,-15.3980
+M2,Mercado,28.1400,-15.3800

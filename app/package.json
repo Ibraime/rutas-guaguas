@@ -1,0 +1,9 @@
+{
+  "name": "rutas-guaguas-app",
+  "private": true,
+  "description": "PWA del planificador de guaguas de Las Palmas de Gran Canaria. Sin dependencias.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}

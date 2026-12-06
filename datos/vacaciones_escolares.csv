@@ -1,0 +1,10 @@
+# Periodos de vacaciones escolares en Canarias (fechas incluidas), para operadores con horario
+# distinto en "temporada escolar" y "vacaciones escolares" (Guaguas Municipales no lo usa: solo
+# se lee si config.toml tiene la sección [vacaciones]). Solo afecta a días laborables.
+# fecha_fin vacía = pendiente de publicar: se aplica provisionalmente hasta
+# [vacaciones] fin_provisional de config.toml y la fase 0 avisa.
+# Carnaval (días no lectivos en Gran Canaria): no incluido.
+fecha_inicio,fecha_fin,descripcion,fuente
+2026-12-23,2027-01-08,Navidad,"Resolución de 17/03/2026 de la Consejería de Educación (BOC), calendario escolar 2026-27"
+2027-03-22,2027-03-26,Semana Santa,"Resolución de 17/03/2026 de la Consejería de Educación (BOC), calendario escolar 2026-27"
+2027-06-24,,Verano (fin de clases 23/06/2027; inicio del curso 2027-28 sin publicar),"Resolución de 17/03/2026 de la Consejería de Educación (BOC), calendario escolar 2026-27"

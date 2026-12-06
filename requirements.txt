@@ -1,0 +1,9 @@
+# Se añaden dependencias en cada fase, solo cuando hacen falta.
+requests>=2.32,<3
+pytest>=8,<10
+# Fase 3 (OSM): lectura del .pbf, red viaria/peatonal y geometría
+osmium>=4,<5
+osmnx>=2,<3
+networkx>=3,<4
+shapely>=2,<3
+pyproj>=3.6,<4

@@ -1,0 +1,6 @@
+# Enlaces a pie puestos a mano: pasos que faltan en OSM (pipeline/trasbordos_peatonales.py).
+# a, b: stop_id (MUN:57, GLB:2022) o coordenadas "lat lon" (se enganchan a la calle más cercana).
+# metros: largo del enlace; vacío = línea recta x [andando] factor_linea_recta. Manda sobre OSM.
+# Ejemplo (quita el # para usarlo):
+# MUN:57,28.100000 -15.420000,,Escalera entre las 2 calles que no está en OSM
+a,b,metros,nota

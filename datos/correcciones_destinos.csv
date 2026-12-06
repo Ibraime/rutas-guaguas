@@ -1,0 +1,5 @@
+# Correcciones de erratas en trip_headsign del GTFS de origen (coincidencia exacta).
+original,corregido,nota
+scaleritas,Escaleritas,Errata en el GTFS de Municipales (falta la E)
+scaleritas (No circula por Siete Palmas),Escaleritas (No circula por Siete Palmas),Misma errata con texto adicional
+amaraceite(por San Lorenzo),Tamaraceite (por San Lorenzo),Errata en el GTFS de Municipales (falta la T y un espacio)

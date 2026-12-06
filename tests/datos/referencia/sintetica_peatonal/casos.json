@@ -1,0 +1,969 @@
+{
+ "formato": 1,
+ "paquete_sha256": "9108f8cb89aec928c823487c944a67f1ef6e38acb95358be6544425a896ca5be",
+ "casos": [
+  {
+   "id": "enganche calle",
+   "tipo": "peatonal",
+   "entrada": {
+    "lat": 28.1001,
+    "lon": -15.3995
+   },
+   "esperado": {
+    "enganche": [
+     [
+      15,
+      0.1,
+      78
+     ]
+    ],
+    "fuentes": [
+     [
+      5,
+      569
+     ],
+     [
+      8,
+      4499
+     ]
+    ],
+    "paradas": {
+     "0": 602,
+     "1": 9444,
+     "2": 19268,
+     "3": 29092,
+     "4": 20456,
+     "5": 22692
+    },
+    "alcanzados": 40
+   }
+  },
+  {
+   "id": "enganche primary con acera",
+   "tipo": "peatonal",
+   "entrada": {
+    "lat": 28.10501,
+    "lon": -15.3925
+   },
+   "esperado": {
+    "enganche": [
+     [
+      42,
+      0.25,
+      78
+     ]
+    ],
+    "fuentes": [
+     [
+      25,
+      7445
+     ],
+     [
+      26,
+      22180
+     ]
+    ],
+    "paradas": {
+     "0": 13073,
+     "1": 22897,
+     "3": 27808
+    },
+    "alcanzados": 23
+   }
+  },
+  {
+   "id": "enganche primary sin acera",
+   "tipo": "peatonal",
+   "entrada": {
+    "lat": 28.1349,
+    "lon": -15.375
+   },
+   "esperado": {
+    "enganche": [
+     [
+      111,
+      0.4869999999999998,
+      0
+     ],
+     [
+      113,
+      0.5000000000000001,
+      111
+     ]
+    ],
+    "fuentes": [
+     [
+      66,
+      5395
+     ],
+     [
+      84,
+      5683
+     ],
+     [
+      68,
+      5021
+     ],
+     [
+      69,
+      5021
+     ]
+    ],
+    "paradas": {
+     "7": 29978,
+     "8": 27032,
+     "10": 28302,
+     "11": 10626
+    },
+    "alcanzados": 32
+   }
+  },
+  {
+   "id": "enganche junto a la acera aislada",
+   "tipo": "peatonal",
+   "entrada": {
+    "lat": 28.11505,
+    "lon": -15.3925
+   },
+   "esperado": {
+    "enganche": [
+     [
+      56,
+      0.5035105315947844,
+      0
+     ]
+    ],
+    "fuentes": [
+     [
+      34,
+      5561
+     ],
+     [
+      42,
+      5484
+     ]
+    ],
+    "paradas": {
+     "0": 26494,
+     "1": 16672,
+     "2": 26494,
+     "4": 5594,
+     "5": 15372,
+     "6": 5484,
+     "7": 26384,
+     "8": 23502
+    },
+    "alcanzados": 57
+   }
+  },
+  {
+   "id": "enganche en una esquina",
+   "tipo": "peatonal",
+   "entrada": {
+    "lat": 28.11003,
+    "lon": -15.39
+   },
+   "esperado": {
+    "enganche": [
+     [
+      47,
+      1.0,
+      0
+     ],
+     [
+      50,
+      1.0,
+      0
+     ],
+     [
+      53,
+      0.0,
+      0
+     ],
+     [
+      54,
+      0.0,
+      0
+     ]
+    ],
+    "fuentes": [
+     [
+      28,
+      33
+     ],
+     [
+      31,
+      0
+     ],
+     [
+      30,
+      4911
+     ],
+     [
+      32,
+      0
+     ],
+     [
+      31,
+      0
+     ],
+     [
+      33,
+      0
+     ],
+     [
+      31,
+      0
+     ],
+     [
+      34,
+      0
+     ]
+    ],
+    "paradas": {
+     "0": 20933,
+     "1": 11111,
+     "2": 20933,
+     "4": 33,
+     "5": 20867,
+     "6": 11045,
+     "8": 29063
+    },
+    "alcanzados": 52
+   }
+  },
+  {
+   "id": "enganche lejos de todo",
+   "tipo": "peatonal",
+   "entrada": {
+    "lat": 28.17,
+    "lon": -15.385
+   },
+   "esperado": {
+    "enganche": [
+     [
+      106,
+      1.0,
+      0
+     ]
+    ],
+    "fuentes": [
+     [
+      64,
+      11078
+     ],
+     [
+      80,
+      0
+     ]
+    ],
+    "paradas": {
+     "6": 27099,
+     "7": 25841,
+     "8": 22895,
+     "9": 14763,
+     "10": 12799,
+     "11": 4943
+    },
+    "alcanzados": 38
+   }
+  },
+  {
+   "id": "punto-D grafo",
+   "tipo": "plan",
+   "descripcion": "accesos por el grafo peatonal",
+   "entrada": {
+    "origen": {
+     "coords": [
+      28.1001,
+      -15.3995
+     ]
+    },
+    "destino": {
+     "paradas": [
+      3
+     ]
+    },
+    "fecha": "2026-11-24",
+    "hora": 28500,
+    "opciones": {},
+    "explicar": [
+     "L1"
+    ]
+   },
+   "esperado": {
+    "origen": {
+     "lat": 28.1001,
+     "lon": -15.3995,
+     "paradas": [
+      [
+       0,
+       49
+      ]
+     ],
+     "propias": [
+      0
+     ],
+     "lejos": [
+      [
+       0,
+       49
+      ]
+     ]
+    },
+    "destino": {
+     "lat": 28.1,
+     "lon": -15.37,
+     "paradas": [
+      [
+       3,
+       0
+      ]
+     ],
+     "propias": [
+      3
+     ],
+     "lejos": [
+      [
+       3,
+       0
+      ]
+     ]
+    },
+    "modo": "parejas",
+    "ejecuciones": 10,
+    "lineas_origen": [
+     0,
+     2,
+     3
+    ],
+    "lineas_destino": [
+     1,
+     2,
+     4
+    ],
+    "itinerarios": [
+     {
+      "resumen": "L1 > L2 | 08:07-08:29 | trasb 1 | andar 49 s",
+      "solo_andando": false,
+      "linea_forzada": -1,
+      "tramos": [
+       {
+        "tipo": "andar",
+        "desde": -1,
+        "hasta": 0,
+        "salida": 29231,
+        "llegada": 29280,
+        "ruta": -1,
+        "linea": -1,
+        "viaje": -1,
+        "dia": 0,
+        "pos_subida": -1,
+        "pos_bajada": -1
+       },
+       {
+        "tipo": "guagua",
+        "desde": 0,
+        "hasta": 2,
+        "salida": 29280,
+        "llegada": 29880,
+        "ruta": 0,
+        "linea": 0,
+        "viaje": 1,
+        "dia": 0,
+        "pos_subida": 0,
+        "pos_bajada": 2
+       },
+       {
+        "tipo": "guagua",
+        "desde": 2,
+        "hasta": 3,
+        "salida": 30000,
+        "llegada": 30540,
+        "ruta": 1,
+        "linea": 1,
+        "viaje": 4,
+        "dia": 0,
+        "pos_subida": 0,
+        "pos_bajada": 1
+       }
+      ]
+     },
+     {
+      "resumen": "L3 | 08:01-08:50 | trasb 0 | andar 49 s",
+      "solo_andando": false,
+      "linea_forzada": -1,
+      "tramos": [
+       {
+        "tipo": "andar",
+        "desde": -1,
+        "hasta": 0,
+        "salida": 28871,
+        "llegada": 28920,
+        "ruta": -1,
+        "linea": -1,
+        "viaje": -1,
+        "dia": 0,
+        "pos_subida": -1,
+        "pos_bajada": -1
+       },
+       {
+        "tipo": "guagua",
+        "desde": 0,
+        "hasta": 3,
+        "salida": 28920,
+        "llegada": 31800,
+        "ruta": 2,
+        "linea": 2,
+        "viaje": 6,
+        "dia": 0,
+        "pos_subida": 0,
+        "pos_bajada": 1
+       }
+      ]
+     }
+    ],
+    "descartadas": [
+     {
+      "motivo": "andar",
+      "detalle": "un tramo andando de 38 min (máximo 20 min por tramo)",
+      "itinerario": {
+       "resumen": "andando | 07:55-08:33 | trasb 0 | andar 2328 s",
+       "firma": "andando",
+       "combinacion": [
+        "andando"
+       ],
+       "salida": 28500,
+       "llegada": 30828
+      },
+      "frente_a": null
+     },
+     {
+      "motivo": "duplicada",
+      "detalle": "mismos viajes que otra ruta",
+      "itinerario": {
+       "resumen": "L1 > L2 | 08:07-08:29 | trasb 1 | andar 49 s",
+       "firma": [
+        [
+         1,
+         0
+        ],
+        [
+         4,
+         0
+        ]
+       ],
+       "combinacion": [
+        0,
+        1
+       ],
+       "salida": 29231,
+       "llegada": 30540
+      },
+      "frente_a": {
+       "resumen": "L1 > L2 | 08:07-08:29 | trasb 1 | andar 49 s",
+       "firma": [
+        [
+         1,
+         0
+        ],
+        [
+         4,
+         0
+        ]
+       ],
+       "combinacion": [
+        0,
+        1
+       ],
+       "salida": 29231,
+       "llegada": 30540
+      }
+     },
+     {
+      "motivo": "duplicada",
+      "detalle": "mismos viajes que otra ruta",
+      "itinerario": {
+       "resumen": "L3 | 08:01-08:50 | trasb 0 | andar 49 s",
+       "firma": [
+        [
+         6,
+         0
+        ]
+       ],
+       "combinacion": [
+        2
+       ],
+       "salida": 28871,
+       "llegada": 31800
+      },
+      "frente_a": {
+       "resumen": "L3 | 08:01-08:50 | trasb 0 | andar 49 s",
+       "firma": [
+        [
+         6,
+         0
+        ]
+       ],
+       "combinacion": [
+        2
+       ],
+       "salida": 28871,
+       "llegada": 31800
+      }
+     },
+     {
+      "motivo": "dominada",
+      "detalle": "otra ruta sale igual o más tarde, llega igual o antes y no tiene más trasbordos ni más andar",
+      "itinerario": {
+       "resumen": "L4 > L5 | 08:00-08:40 | trasb 1 | andar 49 s",
+       "firma": [
+        [
+         7,
+         0
+        ],
+        [
+         8,
+         0
+        ]
+       ],
+       "combinacion": [
+        3,
+        4
+       ],
+       "salida": 28811,
+       "llegada": 31200
+      },
+      "frente_a": {
+       "resumen": "L1 > L2 | 08:07-08:29 | trasb 1 | andar 49 s",
+       "firma": [
+        [
+         1,
+         0
+        ],
+        [
+         4,
+         0
+        ]
+       ],
+       "combinacion": [
+        0,
+        1
+       ],
+       "salida": 29231,
+       "llegada": 30540
+      }
+     }
+    ],
+    "explicaciones": {
+     "L1": [
+      "Línea L1 (A - C):",
+      "  Aparece en las rutas 1."
+     ]
+    }
+   }
+  },
+  {
+   "id": "punto-punto grafo",
+   "tipo": "plan",
+   "descripcion": "todo andando por el grafo entre 2 puntos",
+   "entrada": {
+    "origen": {
+     "coords": [
+      28.1001,
+      -15.3995
+     ]
+    },
+    "destino": {
+     "coords": [
+      28.1101,
+      -15.3895
+     ]
+    },
+    "fecha": "2026-11-24",
+    "hora": 28500,
+    "opciones": {},
+    "explicar": []
+   },
+   "esperado": {
+    "origen": {
+     "lat": 28.1001,
+     "lon": -15.3995,
+     "paradas": [
+      [
+       0,
+       49
+      ]
+     ],
+     "propias": [
+      0
+     ],
+     "lejos": [
+      [
+       0,
+       49
+      ]
+     ]
+    },
+    "destino": {
+     "lat": 28.1101,
+     "lon": -15.3895,
+     "paradas": [
+      [
+       4,
+       49
+      ]
+     ],
+     "propias": [
+      4
+     ],
+     "lejos": [
+      [
+       4,
+       49
+      ]
+     ]
+    },
+    "modo": "parejas",
+    "ejecuciones": 7,
+    "lineas_origen": [
+     0,
+     2,
+     3
+    ],
+    "lineas_destino": [
+     3,
+     4
+    ],
+    "itinerarios": [
+     {
+      "resumen": "L4 | 08:00-08:06 | trasb 0 | andar 98 s",
+      "solo_andando": false,
+      "linea_forzada": -1,
+      "tramos": [
+       {
+        "tipo": "andar",
+        "desde": -1,
+        "hasta": 0,
+        "salida": 28811,
+        "llegada": 28860,
+        "ruta": -1,
+        "linea": -1,
+        "viaje": -1,
+        "dia": 0,
+        "pos_subida": -1,
+        "pos_bajada": -1
+       },
+       {
+        "tipo": "guagua",
+        "desde": 0,
+        "hasta": 4,
+        "salida": 28860,
+        "llegada": 29160,
+        "ruta": 3,
+        "linea": 3,
+        "viaje": 7,
+        "dia": 0,
+        "pos_subida": 0,
+        "pos_bajada": 1
+       },
+       {
+        "tipo": "andar",
+        "desde": 4,
+        "hasta": -1,
+        "salida": 29160,
+        "llegada": 29209,
+        "ruta": -1,
+        "linea": -1,
+        "viaje": -1,
+        "dia": 0,
+        "pos_subida": -1,
+        "pos_bajada": -1
+       }
+      ]
+     }
+    ],
+    "descartadas": [
+     {
+      "motivo": "andar",
+      "detalle": "un tramo andando de 28 min (máximo 20 min por tramo)",
+      "itinerario": {
+       "resumen": "andando | 07:55-08:23 | trasb 0 | andar 1685 s",
+       "firma": "andando",
+       "combinacion": [
+        "andando"
+       ],
+       "salida": 28500,
+       "llegada": 30185
+      },
+      "frente_a": null
+     },
+     {
+      "motivo": "duplicada",
+      "detalle": "mismos viajes que otra ruta",
+      "itinerario": {
+       "resumen": "L4 | 08:00-08:06 | trasb 0 | andar 98 s",
+       "firma": [
+        [
+         7,
+         0
+        ]
+       ],
+       "combinacion": [
+        3
+       ],
+       "salida": 28811,
+       "llegada": 29209
+      },
+      "frente_a": {
+       "resumen": "L4 | 08:00-08:06 | trasb 0 | andar 98 s",
+       "firma": [
+        [
+         7,
+         0
+        ]
+       ],
+       "combinacion": [
+        3
+       ],
+       "salida": 28811,
+       "llegada": 29209
+      }
+     }
+    ],
+    "explicaciones": {}
+   }
+  },
+  {
+   "id": "grupo-punto grafo",
+   "tipo": "plan",
+   "descripcion": "egreso por el grafo y todo andando hasta un grupo",
+   "entrada": {
+    "origen": {
+     "paradas": [
+      0
+     ]
+    },
+    "destino": {
+     "coords": [
+      28.1201,
+      -15.3905
+     ]
+    },
+    "fecha": "2026-11-24",
+    "hora": 28500,
+    "opciones": {},
+    "explicar": []
+   },
+   "esperado": {
+    "origen": {
+     "lat": 28.1,
+     "lon": -15.4,
+     "paradas": [
+      [
+       0,
+       0
+      ]
+     ],
+     "propias": [
+      0
+     ],
+     "lejos": [
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    "destino": {
+     "lat": 28.1201,
+     "lon": -15.3905,
+     "paradas": [
+      [
+       6,
+       49
+      ]
+     ],
+     "propias": [
+      6
+     ],
+     "lejos": [
+      [
+       6,
+       49
+      ]
+     ]
+    },
+    "modo": "parejas",
+    "ejecuciones": 4,
+    "lineas_origen": [
+     0,
+     2,
+     3
+    ],
+    "lineas_destino": [
+     6
+    ],
+    "itinerarios": [],
+    "descartadas": [],
+    "explicaciones": {}
+   }
+  },
+  {
+   "id": "punto lejos-A",
+   "tipo": "plan",
+   "descripcion": "a más de corte_m en recta: todo andando en recta",
+   "entrada": {
+    "origen": {
+     "coords": [
+      28.17,
+      -15.385
+     ]
+    },
+    "destino": {
+     "paradas": [
+      0
+     ]
+    },
+    "fecha": "2026-11-24",
+    "hora": 28500,
+    "opciones": {},
+    "explicar": []
+   },
+   "esperado": {
+    "origen": {
+     "lat": 28.17,
+     "lon": -15.385,
+     "paradas": [],
+     "propias": [],
+     "lejos": []
+    },
+    "destino": {
+     "lat": 28.1,
+     "lon": -15.4,
+     "paradas": [
+      [
+       0,
+       0
+      ]
+     ],
+     "propias": [
+      0
+     ],
+     "lejos": [
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    "modo": "parejas",
+    "ejecuciones": 1,
+    "lineas_origen": [],
+    "lineas_destino": [
+     0,
+     2,
+     3
+    ],
+    "itinerarios": [],
+    "descartadas": [
+     {
+      "motivo": "andar",
+      "detalle": "un tramo andando de 137 min (máximo 20 min por tramo)",
+      "itinerario": {
+       "resumen": "andando | 07:55-10:12 | trasb 0 | andar 8239 s",
+       "firma": "andando",
+       "combinacion": [
+        "andando"
+       ],
+       "salida": 28500,
+       "llegada": 36739
+      },
+      "frente_a": null
+     }
+    ],
+    "explicaciones": {}
+   }
+  },
+  {
+   "id": "punto aislado-M",
+   "tipo": "plan",
+   "descripcion": "punto junto a un trozo aislado: se engancha a la red principal",
+   "entrada": {
+    "origen": {
+     "coords": [
+      28.11505,
+      -15.3925
+     ]
+    },
+    "destino": {
+     "paradas": [
+      9
+     ]
+    },
+    "fecha": "2026-11-24",
+    "hora": 25200,
+    "opciones": {},
+    "explicar": []
+   },
+   "esperado": {
+    "origen": {
+     "lat": 28.11505,
+     "lon": -15.3925,
+     "paradas": [],
+     "propias": [],
+     "lejos": [
+      [
+       6,
+       439
+      ],
+      [
+       4,
+       448
+      ]
+     ]
+    },
+    "destino": {
+     "lat": 28.14,
+     "lon": -15.4,
+     "paradas": [
+      [
+       9,
+       0
+      ],
+      [
+       10,
+       204
+      ]
+     ],
+     "propias": [
+      9
+     ],
+     "lejos": [
+      [
+       9,
+       0
+      ],
+      [
+       10,
+       204
+      ]
+     ]
+    },
+    "modo": "parejas",
+    "ejecuciones": 5,
+    "lineas_origen": [
+     3,
+     4,
+     6
+    ],
+    "lineas_destino": [
+     7
+    ],
+    "itinerarios": [],
+    "descartadas": [],
+    "explicaciones": {}
+   }
+  }
+ ]
+}

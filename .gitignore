@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+
+# Downloaded or generated data (rebuilt by the pipeline).
+datos/crudo/
+datos/gtfs/
+datos/app/
+datos/osm/
+datos/mapa/
+datos/publicar/
+datos/pruebas/
+datos/logs/
+
+# Tool binaries (e.g. the GTFS validator .jar).
+herramientas/*
+!herramientas/.gitkeep

@@ -1,0 +1,7 @@
+# Binarios: git nunca les cambia los saltos de línea (core.autocrlf=true en este equipo).
+*.bin binary
+*.gz binary
+*.pbf binary
+*.png binary
+*.pdf binary
+*.pmtiles binary

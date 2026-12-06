@@ -1,0 +1,1451 @@
+{
+ "formato": 1,
+ "paquete_sha256": "3836aa004bfb6db109bff607a4af14c7003936c39a8ec175f9ec599742f6da6b",
+ "casos": [
+  {
+   "id": "A-D guagua sustituible",
+   "tipo": "plan",
+   "descripcion": "2 búsquedas y motivo 'sustituible'",
+   "entrada": {
+    "origen": {
+     "paradas": [
+      0
+     ]
+    },
+    "destino": {
+     "paradas": [
+      3
+     ]
+    },
+    "fecha": "2026-11-24",
+    "hora": 28500,
+    "opciones": {},
+    "explicar": [
+     "L1",
+     "L3"
+    ]
+   },
+   "esperado": {
+    "origen": {
+     "lat": 28.1,
+     "lon": -15.4,
+     "paradas": [
+      [
+       0,
+       0
+      ]
+     ],
+     "propias": [
+      0
+     ],
+     "lejos": [
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       170
+      ],
+      [
+       1,
+       1021
+      ],
+      [
+       4,
+       1543
+      ]
+     ]
+    },
+    "destino": {
+     "lat": 28.1,
+     "lon": -15.37,
+     "paradas": [
+      [
+       3,
+       0
+      ]
+     ],
+     "propias": [
+      3
+     ],
+     "lejos": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       1021
+      ],
+      [
+       1,
+       2041
+      ]
+     ]
+    },
+    "modo": "parejas",
+    "ejecuciones": 27,
+    "lineas_origen": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "lineas_destino": [
+     0,
+     1,
+     2,
+     4
+    ],
+    "itinerarios": [
+     {
+      "resumen": "L2 | 08:08-08:20 | trasb 0 | andar 170 s",
+      "solo_andando": false,
+      "linea_forzada": -1,
+      "tramos": [
+       {
+        "tipo": "andar",
+        "desde": -1,
+        "hasta": 2,
+        "salida": 29290,
+        "llegada": 29460,
+        "ruta": -1,
+        "linea": -1,
+        "viaje": -1,
+        "dia": 0,
+        "pos_subida": -1,
+        "pos_bajada": -1
+       },
+       {
+        "tipo": "guagua",
+        "desde": 2,
+        "hasta": 3,
+        "salida": 29460,
+        "llegada": 30000,
+        "ruta": 1,
+        "linea": 1,
+        "viaje": 3,
+        "dia": 0,
+        "pos_subida": 0,
+        "pos_bajada": 1
+       }
+      ]
+     },
+     {
+      "resumen": "L4 > L5 | 08:01-08:40 | trasb 1 | andar 0 s",
+      "solo_andando": false,
+      "linea_forzada": 3,
+      "tramos": [
+       {
+        "tipo": "guagua",
+        "desde": 0,
+        "hasta": 4,
+        "salida": 28860,
+        "llegada": 29160,
+        "ruta": 3,
+        "linea": 3,
+        "viaje": 7,
+        "dia": 0,
+        "pos_subida": 0,
+        "pos_bajada": 1
+       },
+       {
+        "tipo": "guagua",
+        "desde": 4,
+        "hasta": 3,
+        "salida": 29400,
+        "llegada": 31200,
+        "ruta": 4,
+        "linea": 4,
+        "viaje": 8,
+        "dia": 0,
+        "pos_subida": 0,
+        "pos_bajada": 1
+       }
+      ]
+     },
+     {
+      "resumen": "L3 | 08:02-08:50 | trasb 0 | andar 0 s",
+      "solo_andando": false,
+      "linea_forzada": -1,
+      "tramos": [
+       {
+        "tipo": "guagua",
+        "desde": 0,
+        "hasta": 3,
+        "salida": 28920,
+        "llegada": 31800,
+        "ruta": 2,
+        "linea": 2,
+        "viaje": 6,
+        "dia": 0,
+        "pos_subida": 0,
+        "pos_bajada": 1
+       }
+      ]
+     }
+    ],
+    "descartadas": [
+     {
+      "motivo": "sustituible",
+      "detalle": "la L1 sobra: en su lugar se llega andando 3 min, 7 min antes y 3 min más de andar",
+      "itinerario": {
+       "resumen": "L1 > L2 | 08:08-08:29 | trasb 1 | andar 0 s",
+       "firma": [
+        [
+         1,
+         0
+        ],
+        [
+         4,
+         0
+        ]
+       ],
+       "combinacion": [
+        0,
+        1
+       ],
+       "salida": 29280,
+       "llegada": 30540
+      },
+      "frente_a": null
+     },
+     {
+      "motivo": "sustituible",
+      "detalle": "la L1 sobra: en su lugar se llega andando 3 min, 7 min antes y 3 min más de andar",
+      "itinerario": {
+       "resumen": "L1 > L2 | 08:08-08:29 | trasb 1 | andar 0 s",
+       "firma": [
+        [
+         1,
+         0
+        ],
+        [
+         4,
+         0
+        ]
+       ],
+       "combinacion": [
+        0,
+        1
+       ],
+       "salida": 29280,
+       "llegada": 30540
+      },
+      "frente_a": null
+     },
+     {
+      "motivo": "sustituible",
+      "detalle": "la L1 sobra: en su lugar se llega andando 3 min, 7 min antes y 3 min más de andar",
+      "itinerario": {
+       "resumen": "L1 > L2 | 08:08-08:29 | trasb 1 | andar 0 s",
+       "firma": [
+        [
+         1,
+         0
+        ],
+        [
+         4,
+         0
+        ]
+       ],
+       "combinacion": [
+        0,
+        1
+       ],
+       "salida": 29280,
+       "llegada": 30540
+      },
+      "frente_a": null
+     },
+     {
+      "motivo": "andar",
+      "detalle": "un tramo andando de 51 min (máximo 20 min por tramo)",
+      "itinerario": {
+       "resumen": "andando | 07:55-08:46 | trasb 0 | andar 3061 s",
+       "firma": "andando",
+       "combinacion": [
+        "andando"
+       ],
+       "salida": 28500,
+       "llegada": 31561
+      },
+      "frente_a": null
+     },
+     {
+      "motivo": "duplicada",
+      "detalle": "mismos viajes que otra ruta",
+      "itinerario": {
+       "resumen": "L2 | 08:08-08:20 | trasb 0 | andar 170 s",
+       "firma": [
+        [
+         3,
+         0
+        ]
+       ],
+       "combinacion": [
+        1
+       ],
+       "salida": 29290,
+       "llegada": 30000
+      },
+      "frente_a": {
+       "resumen": "L2 | 08:08-08:20 | trasb 0 | andar 170 s",
+       "firma": [
+        [
+         3,
+         0
+        ]
+       ],
+       "combinacion": [
+        1
+       ],
+       "salida": 29290,
+       "llegada": 30000
+      }
+     },
+     {
+      "motivo": "duplicada",
+      "detalle": "mismos viajes que otra ruta",
+      "itinerario": {
+       "resumen": "L4 > L5 | 08:01-08:40 | trasb 1 | andar 0 s",
+       "firma": [
+        [
+         7,
+         0
+        ],
+        [
+         8,
+         0
+        ]
+       ],
+       "combinacion": [
+        3,
+        4
+       ],
+       "salida": 28860,
+       "llegada": 31200
+      },
+      "frente_a": {
+       "resumen": "L4 > L5 | 08:01-08:40 | trasb 1 | andar 0 s",
+       "firma": [
+        [
+         7,
+         0
+        ],
+        [
+         8,
+         0
+        ]
+       ],
+       "combinacion": [
+        3,
+        4
+       ],
+       "salida": 28860,
+       "llegada": 31200
+      }
+     },
+     {
+      "motivo": "duplicada",
+      "detalle": "mismos viajes que otra ruta",
+      "itinerario": {
+       "resumen": "L3 | 08:02-08:50 | trasb 0 | andar 0 s",
+       "firma": [
+        [
+         6,
+         0
+        ]
+       ],
+       "combinacion": [
+        2
+       ],
+       "salida": 28920,
+       "llegada": 31800
+      },
+      "frente_a": {
+       "resumen": "L3 | 08:02-08:50 | trasb 0 | andar 0 s",
+       "firma": [
+        [
+         6,
+         0
+        ]
+       ],
+       "combinacion": [
+        2
+       ],
+       "salida": 28920,
+       "llegada": 31800
+      }
+     },
+     {
+      "motivo": "duplicada",
+      "detalle": "mismos viajes que otra ruta",
+      "itinerario": {
+       "resumen": "L3 | 08:02-08:50 | trasb 0 | andar 0 s",
+       "firma": [
+        [
+         6,
+         0
+        ]
+       ],
+       "combinacion": [
+        2
+       ],
+       "salida": 28920,
+       "llegada": 31800
+      },
+      "frente_a": {
+       "resumen": "L3 | 08:02-08:50 | trasb 0 | andar 0 s",
+       "firma": [
+        [
+         6,
+         0
+        ]
+       ],
+       "combinacion": [
+        2
+       ],
+       "salida": 28920,
+       "llegada": 31800
+      }
+     },
+     {
+      "motivo": "dominada",
+      "detalle": "otra ruta sale igual o más tarde, llega igual o antes y no tiene más trasbordos ni más andar",
+      "itinerario": {
+       "resumen": "L1 | 08:00-08:27 | trasb 0 | andar 1021 s",
+       "firma": [
+        [
+         0,
+         0
+        ]
+       ],
+       "combinacion": [
+        0
+       ],
+       "salida": 28800,
+       "llegada": 30421
+      },
+      "frente_a": {
+       "resumen": "L2 | 08:08-08:20 | trasb 0 | andar 170 s",
+       "firma": [
+        [
+         3,
+         0
+        ]
+       ],
+       "combinacion": [
+        1
+       ],
+       "salida": 29290,
+       "llegada": 30000
+      }
+     }
+    ],
+    "explicaciones": {
+     "L1": [
+      "Línea L1 (A - C):",
+      "  Descartada L1 > L2 (sale 08:08, llega 08:29): la L1 sobra: en su lugar se llega andando 3 min, 7 min antes y 3 min más de andar.",
+      "  Descartada L1 (sale 08:00, llega 08:27): otra ruta sale igual o más tarde, llega igual o antes y no tiene más trasbordos ni más andar frente a la ruta 1 (L2)."
+     ],
+     "L3": [
+      "Línea L3 (A - D directa lenta):",
+      "  Aparece en las rutas 3."
+     ]
+    }
+   }
+  },
+  {
+   "id": "A-D 2 min andando",
+   "tipo": "plan",
+   "descripcion": "el camino supera el máximo del usuario: no se sustituye",
+   "entrada": {
+    "origen": {
+     "paradas": [
+      0
+     ]
+    },
+    "destino": {
+     "paradas": [
+      3
+     ]
+    },
+    "fecha": "2026-11-24",
+    "hora": 28500,
+    "opciones": {
+     "max_tramo_andar_min": 2
+    },
+    "explicar": [
+     "L1"
+    ]
+   },
+   "esperado": {
+    "origen": {
+     "lat": 28.1,
+     "lon": -15.4,
+     "paradas": [
+      [
+       0,
+       0
+      ]
+     ],
+     "propias": [
+      0
+     ],
+     "lejos": [
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       170
+      ],
+      [
+       1,
+       1021
+      ],
+      [
+       4,
+       1543
+      ]
+     ]
+    },
+    "destino": {
+     "lat": 28.1,
+     "lon": -15.37,
+     "paradas": [
+      [
+       3,
+       0
+      ]
+     ],
+     "propias": [
+      3
+     ],
+     "lejos": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       1021
+      ],
+      [
+       1,
+       2041
+      ]
+     ]
+    },
+    "modo": "parejas",
+    "ejecuciones": 20,
+    "lineas_origen": [
+     0,
+     2,
+     3
+    ],
+    "lineas_destino": [
+     1,
+     2,
+     4
+    ],
+    "itinerarios": [
+     {
+      "resumen": "L1 > L2 | 08:08-08:29 | trasb 1 | andar 0 s",
+      "solo_andando": false,
+      "linea_forzada": -1,
+      "tramos": [
+       {
+        "tipo": "guagua",
+        "desde": 0,
+        "hasta": 2,
+        "salida": 29280,
+        "llegada": 29880,
+        "ruta": 0,
+        "linea": 0,
+        "viaje": 1,
+        "dia": 0,
+        "pos_subida": 0,
+        "pos_bajada": 2
+       },
+       {
+        "tipo": "guagua",
+        "desde": 2,
+        "hasta": 3,
+        "salida": 30000,
+        "llegada": 30540,
+        "ruta": 1,
+        "linea": 1,
+        "viaje": 4,
+        "dia": 0,
+        "pos_subida": 0,
+        "pos_bajada": 1
+       }
+      ]
+     },
+     {
+      "resumen": "L3 | 08:02-08:50 | trasb 0 | andar 0 s",
+      "solo_andando": false,
+      "linea_forzada": -1,
+      "tramos": [
+       {
+        "tipo": "guagua",
+        "desde": 0,
+        "hasta": 3,
+        "salida": 28920,
+        "llegada": 31800,
+        "ruta": 2,
+        "linea": 2,
+        "viaje": 6,
+        "dia": 0,
+        "pos_subida": 0,
+        "pos_bajada": 1
+       }
+      ]
+     }
+    ],
+    "descartadas": [
+     {
+      "motivo": "andar",
+      "detalle": "un tramo andando de 51 min (máximo 2 min por tramo)",
+      "itinerario": {
+       "resumen": "andando | 07:55-08:46 | trasb 0 | andar 3061 s",
+       "firma": "andando",
+       "combinacion": [
+        "andando"
+       ],
+       "salida": 28500,
+       "llegada": 31561
+      },
+      "frente_a": null
+     },
+     {
+      "motivo": "duplicada",
+      "detalle": "mismos viajes que otra ruta",
+      "itinerario": {
+       "resumen": "L1 > L2 | 08:08-08:29 | trasb 1 | andar 0 s",
+       "firma": [
+        [
+         1,
+         0
+        ],
+        [
+         4,
+         0
+        ]
+       ],
+       "combinacion": [
+        0,
+        1
+       ],
+       "salida": 29280,
+       "llegada": 30540
+      },
+      "frente_a": {
+       "resumen": "L1 > L2 | 08:08-08:29 | trasb 1 | andar 0 s",
+       "firma": [
+        [
+         1,
+         0
+        ],
+        [
+         4,
+         0
+        ]
+       ],
+       "combinacion": [
+        0,
+        1
+       ],
+       "salida": 29280,
+       "llegada": 30540
+      }
+     },
+     {
+      "motivo": "duplicada",
+      "detalle": "mismos viajes que otra ruta",
+      "itinerario": {
+       "resumen": "L1 > L2 | 08:08-08:29 | trasb 1 | andar 0 s",
+       "firma": [
+        [
+         1,
+         0
+        ],
+        [
+         4,
+         0
+        ]
+       ],
+       "combinacion": [
+        0,
+        1
+       ],
+       "salida": 29280,
+       "llegada": 30540
+      },
+      "frente_a": {
+       "resumen": "L1 > L2 | 08:08-08:29 | trasb 1 | andar 0 s",
+       "firma": [
+        [
+         1,
+         0
+        ],
+        [
+         4,
+         0
+        ]
+       ],
+       "combinacion": [
+        0,
+        1
+       ],
+       "salida": 29280,
+       "llegada": 30540
+      }
+     },
+     {
+      "motivo": "duplicada",
+      "detalle": "mismos viajes que otra ruta",
+      "itinerario": {
+       "resumen": "L1 > L2 | 08:08-08:29 | trasb 1 | andar 0 s",
+       "firma": [
+        [
+         1,
+         0
+        ],
+        [
+         4,
+         0
+        ]
+       ],
+       "combinacion": [
+        0,
+        1
+       ],
+       "salida": 29280,
+       "llegada": 30540
+      },
+      "frente_a": {
+       "resumen": "L1 > L2 | 08:08-08:29 | trasb 1 | andar 0 s",
+       "firma": [
+        [
+         1,
+         0
+        ],
+        [
+         4,
+         0
+        ]
+       ],
+       "combinacion": [
+        0,
+        1
+       ],
+       "salida": 29280,
+       "llegada": 30540
+      }
+     },
+     {
+      "motivo": "duplicada",
+      "detalle": "mismos viajes que otra ruta",
+      "itinerario": {
+       "resumen": "L4 > L5 | 08:01-08:40 | trasb 1 | andar 0 s",
+       "firma": [
+        [
+         7,
+         0
+        ],
+        [
+         8,
+         0
+        ]
+       ],
+       "combinacion": [
+        3,
+        4
+       ],
+       "salida": 28860,
+       "llegada": 31200
+      },
+      "frente_a": {
+       "resumen": "L4 > L5 | 08:01-08:40 | trasb 1 | andar 0 s",
+       "firma": [
+        [
+         7,
+         0
+        ],
+        [
+         8,
+         0
+        ]
+       ],
+       "combinacion": [
+        3,
+        4
+       ],
+       "salida": 28860,
+       "llegada": 31200
+      }
+     },
+     {
+      "motivo": "duplicada",
+      "detalle": "mismos viajes que otra ruta",
+      "itinerario": {
+       "resumen": "L3 | 08:02-08:50 | trasb 0 | andar 0 s",
+       "firma": [
+        [
+         6,
+         0
+        ]
+       ],
+       "combinacion": [
+        2
+       ],
+       "salida": 28920,
+       "llegada": 31800
+      },
+      "frente_a": {
+       "resumen": "L3 | 08:02-08:50 | trasb 0 | andar 0 s",
+       "firma": [
+        [
+         6,
+         0
+        ]
+       ],
+       "combinacion": [
+        2
+       ],
+       "salida": 28920,
+       "llegada": 31800
+      }
+     },
+     {
+      "motivo": "duplicada",
+      "detalle": "mismos viajes que otra ruta",
+      "itinerario": {
+       "resumen": "L3 | 08:02-08:50 | trasb 0 | andar 0 s",
+       "firma": [
+        [
+         6,
+         0
+        ]
+       ],
+       "combinacion": [
+        2
+       ],
+       "salida": 28920,
+       "llegada": 31800
+      },
+      "frente_a": {
+       "resumen": "L3 | 08:02-08:50 | trasb 0 | andar 0 s",
+       "firma": [
+        [
+         6,
+         0
+        ]
+       ],
+       "combinacion": [
+        2
+       ],
+       "salida": 28920,
+       "llegada": 31800
+      }
+     },
+     {
+      "motivo": "duplicada",
+      "detalle": "mismos viajes que otra ruta",
+      "itinerario": {
+       "resumen": "L3 | 08:02-08:50 | trasb 0 | andar 0 s",
+       "firma": [
+        [
+         6,
+         0
+        ]
+       ],
+       "combinacion": [
+        2
+       ],
+       "salida": 28920,
+       "llegada": 31800
+      },
+      "frente_a": {
+       "resumen": "L3 | 08:02-08:50 | trasb 0 | andar 0 s",
+       "firma": [
+        [
+         6,
+         0
+        ]
+       ],
+       "combinacion": [
+        2
+       ],
+       "salida": 28920,
+       "llegada": 31800
+      }
+     },
+     {
+      "motivo": "dominada",
+      "detalle": "otra ruta sale igual o más tarde, llega igual o antes y no tiene más trasbordos ni más andar",
+      "itinerario": {
+       "resumen": "L4 > L5 | 08:01-08:40 | trasb 1 | andar 0 s",
+       "firma": [
+        [
+         7,
+         0
+        ],
+        [
+         8,
+         0
+        ]
+       ],
+       "combinacion": [
+        3,
+        4
+       ],
+       "salida": 28860,
+       "llegada": 31200
+      },
+      "frente_a": {
+       "resumen": "L1 > L2 | 08:08-08:29 | trasb 1 | andar 0 s",
+       "firma": [
+        [
+         1,
+         0
+        ],
+        [
+         4,
+         0
+        ]
+       ],
+       "combinacion": [
+        0,
+        1
+       ],
+       "salida": 29280,
+       "llegada": 30540
+      }
+     }
+    ],
+    "explicaciones": {
+     "L1": [
+      "Línea L1 (A - C):",
+      "  Aparece en las rutas 1."
+     ]
+    }
+   }
+  },
+  {
+   "id": "punto-D",
+   "tipo": "plan",
+   "descripcion": "desde un punto: la recta no sirve para descartar",
+   "entrada": {
+    "origen": {
+     "coords": [
+      28.1,
+      -15.4001
+     ]
+    },
+    "destino": {
+     "paradas": [
+      3
+     ]
+    },
+    "fecha": "2026-11-24",
+    "hora": 28500,
+    "opciones": {},
+    "explicar": [
+     "L1"
+    ]
+   },
+   "esperado": {
+    "origen": {
+     "lat": 28.1,
+     "lon": -15.4001,
+     "paradas": [
+      [
+       0,
+       11
+      ]
+     ],
+     "propias": [
+      0
+     ],
+     "lejos": [
+      [
+       0,
+       11
+      ],
+      [
+       1,
+       1031
+      ],
+      [
+       4,
+       1549
+      ],
+      [
+       2,
+       2051
+      ]
+     ]
+    },
+    "destino": {
+     "lat": 28.1,
+     "lon": -15.37,
+     "paradas": [
+      [
+       3,
+       0
+      ]
+     ],
+     "propias": [
+      3
+     ],
+     "lejos": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       1021
+      ],
+      [
+       1,
+       2041
+      ]
+     ]
+    },
+    "modo": "parejas",
+    "ejecuciones": 23,
+    "lineas_origen": [
+     0,
+     2,
+     3
+    ],
+    "lineas_destino": [
+     0,
+     1,
+     2,
+     4
+    ],
+    "itinerarios": [
+     {
+      "resumen": "L1 | 07:59-08:27 | trasb 0 | andar 1032 s",
+      "solo_andando": false,
+      "linea_forzada": -1,
+      "tramos": [
+       {
+        "tipo": "andar",
+        "desde": -1,
+        "hasta": 0,
+        "salida": 28789,
+        "llegada": 28800,
+        "ruta": -1,
+        "linea": -1,
+        "viaje": -1,
+        "dia": 0,
+        "pos_subida": -1,
+        "pos_bajada": -1
+       },
+       {
+        "tipo": "guagua",
+        "desde": 0,
+        "hasta": 2,
+        "salida": 28800,
+        "llegada": 29400,
+        "ruta": 0,
+        "linea": 0,
+        "viaje": 0,
+        "dia": 0,
+        "pos_subida": 0,
+        "pos_bajada": 2
+       },
+       {
+        "tipo": "andar",
+        "desde": 2,
+        "hasta": -1,
+        "salida": 29400,
+        "llegada": 30421,
+        "ruta": -1,
+        "linea": -1,
+        "viaje": -1,
+        "dia": 0,
+        "pos_subida": -1,
+        "pos_bajada": -1
+       }
+      ]
+     },
+     {
+      "resumen": "L1 > L2 | 08:07-08:29 | trasb 1 | andar 11 s",
+      "solo_andando": false,
+      "linea_forzada": -1,
+      "tramos": [
+       {
+        "tipo": "andar",
+        "desde": -1,
+        "hasta": 0,
+        "salida": 29269,
+        "llegada": 29280,
+        "ruta": -1,
+        "linea": -1,
+        "viaje": -1,
+        "dia": 0,
+        "pos_subida": -1,
+        "pos_bajada": -1
+       },
+       {
+        "tipo": "guagua",
+        "desde": 0,
+        "hasta": 2,
+        "salida": 29280,
+        "llegada": 29880,
+        "ruta": 0,
+        "linea": 0,
+        "viaje": 1,
+        "dia": 0,
+        "pos_subida": 0,
+        "pos_bajada": 2
+       },
+       {
+        "tipo": "guagua",
+        "desde": 2,
+        "hasta": 3,
+        "salida": 30000,
+        "llegada": 30540,
+        "ruta": 1,
+        "linea": 1,
+        "viaje": 4,
+        "dia": 0,
+        "pos_subida": 0,
+        "pos_bajada": 1
+       }
+      ]
+     },
+     {
+      "resumen": "L3 | 08:01-08:50 | trasb 0 | andar 11 s",
+      "solo_andando": false,
+      "linea_forzada": -1,
+      "tramos": [
+       {
+        "tipo": "andar",
+        "desde": -1,
+        "hasta": 0,
+        "salida": 28909,
+        "llegada": 28920,
+        "ruta": -1,
+        "linea": -1,
+        "viaje": -1,
+        "dia": 0,
+        "pos_subida": -1,
+        "pos_bajada": -1
+       },
+       {
+        "tipo": "guagua",
+        "desde": 0,
+        "hasta": 3,
+        "salida": 28920,
+        "llegada": 31800,
+        "ruta": 2,
+        "linea": 2,
+        "viaje": 6,
+        "dia": 0,
+        "pos_subida": 0,
+        "pos_bajada": 1
+       }
+      ]
+     }
+    ],
+    "descartadas": [
+     {
+      "motivo": "andar",
+      "detalle": "un tramo andando de 51 min (máximo 20 min por tramo)",
+      "itinerario": {
+       "resumen": "andando | 07:55-08:46 | trasb 0 | andar 3071 s",
+       "firma": "andando",
+       "combinacion": [
+        "andando"
+       ],
+       "salida": 28500,
+       "llegada": 31571
+      },
+      "frente_a": null
+     },
+     {
+      "motivo": "duplicada",
+      "detalle": "mismos viajes que otra ruta",
+      "itinerario": {
+       "resumen": "L1 | 07:59-08:27 | trasb 0 | andar 1032 s",
+       "firma": [
+        [
+         0,
+         0
+        ]
+       ],
+       "combinacion": [
+        0
+       ],
+       "salida": 28789,
+       "llegada": 30421
+      },
+      "frente_a": {
+       "resumen": "L1 | 07:59-08:27 | trasb 0 | andar 1032 s",
+       "firma": [
+        [
+         0,
+         0
+        ]
+       ],
+       "combinacion": [
+        0
+       ],
+       "salida": 28789,
+       "llegada": 30421
+      }
+     },
+     {
+      "motivo": "duplicada",
+      "detalle": "mismos viajes que otra ruta",
+      "itinerario": {
+       "resumen": "L1 > L2 | 08:07-08:29 | trasb 1 | andar 11 s",
+       "firma": [
+        [
+         1,
+         0
+        ],
+        [
+         4,
+         0
+        ]
+       ],
+       "combinacion": [
+        0,
+        1
+       ],
+       "salida": 29269,
+       "llegada": 30540
+      },
+      "frente_a": {
+       "resumen": "L1 > L2 | 08:07-08:29 | trasb 1 | andar 11 s",
+       "firma": [
+        [
+         1,
+         0
+        ],
+        [
+         4,
+         0
+        ]
+       ],
+       "combinacion": [
+        0,
+        1
+       ],
+       "salida": 29269,
+       "llegada": 30540
+      }
+     },
+     {
+      "motivo": "duplicada",
+      "detalle": "mismos viajes que otra ruta",
+      "itinerario": {
+       "resumen": "L1 > L2 | 08:07-08:29 | trasb 1 | andar 11 s",
+       "firma": [
+        [
+         1,
+         0
+        ],
+        [
+         4,
+         0
+        ]
+       ],
+       "combinacion": [
+        0,
+        1
+       ],
+       "salida": 29269,
+       "llegada": 30540
+      },
+      "frente_a": {
+       "resumen": "L1 > L2 | 08:07-08:29 | trasb 1 | andar 11 s",
+       "firma": [
+        [
+         1,
+         0
+        ],
+        [
+         4,
+         0
+        ]
+       ],
+       "combinacion": [
+        0,
+        1
+       ],
+       "salida": 29269,
+       "llegada": 30540
+      }
+     },
+     {
+      "motivo": "duplicada",
+      "detalle": "mismos viajes que otra ruta",
+      "itinerario": {
+       "resumen": "L4 > L5 | 08:00-08:40 | trasb 1 | andar 11 s",
+       "firma": [
+        [
+         7,
+         0
+        ],
+        [
+         8,
+         0
+        ]
+       ],
+       "combinacion": [
+        3,
+        4
+       ],
+       "salida": 28849,
+       "llegada": 31200
+      },
+      "frente_a": {
+       "resumen": "L4 > L5 | 08:00-08:40 | trasb 1 | andar 11 s",
+       "firma": [
+        [
+         7,
+         0
+        ],
+        [
+         8,
+         0
+        ]
+       ],
+       "combinacion": [
+        3,
+        4
+       ],
+       "salida": 28849,
+       "llegada": 31200
+      }
+     },
+     {
+      "motivo": "duplicada",
+      "detalle": "mismos viajes que otra ruta",
+      "itinerario": {
+       "resumen": "L3 | 08:01-08:50 | trasb 0 | andar 11 s",
+       "firma": [
+        [
+         6,
+         0
+        ]
+       ],
+       "combinacion": [
+        2
+       ],
+       "salida": 28909,
+       "llegada": 31800
+      },
+      "frente_a": {
+       "resumen": "L3 | 08:01-08:50 | trasb 0 | andar 11 s",
+       "firma": [
+        [
+         6,
+         0
+        ]
+       ],
+       "combinacion": [
+        2
+       ],
+       "salida": 28909,
+       "llegada": 31800
+      }
+     },
+     {
+      "motivo": "duplicada",
+      "detalle": "mismos viajes que otra ruta",
+      "itinerario": {
+       "resumen": "L3 | 08:01-08:50 | trasb 0 | andar 11 s",
+       "firma": [
+        [
+         6,
+         0
+        ]
+       ],
+       "combinacion": [
+        2
+       ],
+       "salida": 28909,
+       "llegada": 31800
+      },
+      "frente_a": {
+       "resumen": "L3 | 08:01-08:50 | trasb 0 | andar 11 s",
+       "firma": [
+        [
+         6,
+         0
+        ]
+       ],
+       "combinacion": [
+        2
+       ],
+       "salida": 28909,
+       "llegada": 31800
+      }
+     },
+     {
+      "motivo": "dominada",
+      "detalle": "otra ruta sale igual o más tarde, llega igual o antes y no tiene más trasbordos ni más andar",
+      "itinerario": {
+       "resumen": "L4 > L5 | 08:00-08:40 | trasb 1 | andar 11 s",
+       "firma": [
+        [
+         7,
+         0
+        ],
+        [
+         8,
+         0
+        ]
+       ],
+       "combinacion": [
+        3,
+        4
+       ],
+       "salida": 28849,
+       "llegada": 31200
+      },
+      "frente_a": {
+       "resumen": "L1 > L2 | 08:07-08:29 | trasb 1 | andar 11 s",
+       "firma": [
+        [
+         1,
+         0
+        ],
+        [
+         4,
+         0
+        ]
+       ],
+       "combinacion": [
+        0,
+        1
+       ],
+       "salida": 29269,
+       "llegada": 30540
+      }
+     }
+    ],
+    "explicaciones": {
+     "L1": [
+      "Línea L1 (A - C):",
+      "  Aparece en las rutas 1, 2."
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Red sintética para tests (no son datos reales de OSM): permisos y contrasentido de guaguas. -->
+<osm version="0.6" generator="tests">
+  <node id="1" lat="28.1000" lon="-15.4000"/>
+  <node id="2" lat="28.1000" lon="-15.3990"/>
+  <node id="3" lat="28.1000" lon="-15.3980"/>
+  <node id="4" lat="28.1010" lon="-15.3980"/>
+  <node id="5" lat="28.1010" lon="-15.4000"/>
+  <node id="6" lat="28.1005" lon="-15.3990"/>
+  <node id="7" lat="28.1000" lon="-15.3970"/>
+  <!-- 1 -> 2 sentido único, pero las guaguas pueden ir en contrasentido -->
+  <way id="201"><nd ref="1"/><nd ref="2"/><tag k="highway" v="residential"/><tag k="oneway" v="yes"/><tag k="oneway:bus" v="no"/></way>
+  <!-- 2 - 3 cerrada al tráfico salvo guaguas -->
+  <way id="202"><nd ref="2"/><nd ref="3"/><tag k="highway" v="residential"/><tag k="access" v="no"/><tag k="bus" v="yes"/></way>
+  <!-- rodeo 3 - 4 - 5 - 1 -->
+  <way id="203"><nd ref="3"/><nd ref="4"/><nd ref="5"/><nd ref="1"/><tag k="highway" v="residential"/></way>
+  <!-- ramal sin salida: osmnx descarta los anillos sin ningún extremo al simplificar -->
+  <way id="206"><nd ref="3"/><nd ref="7"/><tag k="highway" v="residential"/></way>
+  <!-- atajos prohibidos para guaguas: no deben entrar en la red -->
+  <way id="204"><nd ref="2"/><nd ref="6"/><nd ref="5"/><tag k="highway" v="residential"/><tag k="access" v="no"/></way>
+  <way id="205"><nd ref="6"/><nd ref="4"/><tag k="highway" v="residential"/><tag k="bus" v="no"/></way>
+</osm>

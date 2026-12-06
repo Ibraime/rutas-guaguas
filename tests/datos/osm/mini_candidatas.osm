@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Red sintética para tests (no son datos reales de OSM): una calle de doble sentido a lat
+     28.1000 y, 44 m al norte, una autovía de sentido único hacia el oeste. Las paradas están
+     a 9 m de la autovía y a 36 m de la calle: la más cercana es la autovía (que va al revés). -->
+<osm version="0.6" generator="tests">
+  <node id="1" lat="28.1000" lon="-15.4000"/>
+  <node id="2" lat="28.1000" lon="-15.3980"/>
+  <node id="3" lat="28.1000" lon="-15.3960"/>
+  <node id="4" lat="28.1000" lon="-15.3940"/>
+  <node id="5" lat="28.1000" lon="-15.3920"/>
+  <node id="6" lat="28.1000" lon="-15.3900"/>
+  <node id="21" lat="28.1004" lon="-15.3900"/>
+  <node id="22" lat="28.1004" lon="-15.3950"/>
+  <node id="23" lat="28.1004" lon="-15.4000"/>
+  <way id="301"><nd ref="1"/><nd ref="2"/><nd ref="3"/><nd ref="4"/><nd ref="5"/><nd ref="6"/><tag k="highway" v="residential"/></way>
+  <way id="302"><nd ref="21"/><nd ref="22"/><nd ref="23"/><tag k="highway" v="trunk"/><tag k="oneway" v="yes"/></way>
+  <way id="303"><nd ref="6"/><nd ref="21"/><tag k="highway" v="trunk_link"/><tag k="oneway" v="yes"/></way>
+  <way id="304"><nd ref="23"/><nd ref="1"/><tag k="highway" v="trunk_link"/><tag k="oneway" v="yes"/></way>
+</osm>
