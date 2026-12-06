@@ -1,0 +1,585 @@
+/* Estilos de la app. Pensados para el móvil; tema claro u oscuro (el elegido; la primera vez, el del sistema). */
+
+:root {
+  /* Tema: el elegido en la app (atributo data-tema de <html>, que pone src/tema-inicio.js antes
+     de pintar; la primera vez, el del sistema). Sin el atributo (si el script fallara), el del
+     sistema. Cada color es light-dark(claro, oscuro): manda color-scheme. */
+  color-scheme: light dark;
+  --fondo: light-dark(#f1f3f4, #121212);
+  --superficie: light-dark(#ffffff, #1e1f22);
+  --texto: light-dark(#202124, #e8eaed);
+  --texto-2: light-dark(#5f6368, #9aa0a6);
+  --borde: light-dark(#dadce0, #3c4043);
+  --acento: light-dark(#1a73e8, #8ab4f8);
+  --acento-texto: light-dark(#ffffff, #0b1f3a);
+  --peligro-fondo: light-dark(#fce8e6, #3b1412);
+  --peligro-texto: light-dark(#a50e0e, #f6aea9);
+  --aviso-fondo: light-dark(#fef7e0, #33270b);
+  --aviso-texto: light-dark(#7a4b00, #fdd663);
+  --aviso-borde: light-dark(#f9ab00, #fbbc04);
+  --info-fondo: light-dark(#e8f0fe, #1a2b45);
+  --info-texto: light-dark(#174ea6, #aecbfa);
+  /* Tarjeta de avisos del seguimiento: "Prepárate" amarillo y "Toca el timbre" rojo, fuertes */
+  --preparate-fondo: light-dark(#fbbc04, #fdd663);
+  --preparate-texto: light-dark(#202124, #202124);
+  --timbre-fondo: light-dark(#d93025, #f28b82);
+  --timbre-texto: light-dark(#ffffff, #202124);
+  --andar: light-dark(#5f6368, #9aa0a6);
+  --sombra: 0 1px 2px light-dark(rgba(60, 64, 67, .3), transparent), 0 1px 3px 1px light-dark(rgba(60, 64, 67, .15), transparent);
+  --sombra-arriba: 0 -1px 3px light-dark(rgba(60, 64, 67, .2), rgba(0, 0, 0, .6));
+  --radio: 12px;
+  /* Alto de la barra inferior (también lo usan el aviso de viaje en curso y el modo mapa) */
+  --alto-barra-inferior: calc(60px + env(safe-area-inset-bottom));
+}
+:root[data-tema="claro"] { color-scheme: light; }
+:root[data-tema="oscuro"] { color-scheme: dark; }
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+[hidden] { display: none !important; }
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 8px 12px calc(48px + var(--alto-barra-inferior));
+}
+
+/* ---- Barra inferior: Buscar, Mapa y Favoritos ---- */
+.barra-inferior {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+  display: flex; height: var(--alto-barra-inferior); padding-bottom: env(safe-area-inset-bottom); box-sizing: border-box;
+  background: var(--superficie); box-shadow: var(--sombra-arriba);
+}
+.barra-inferior button {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border: 0; background: none; color: var(--texto-2); font: inherit; font-size: .75rem; cursor: pointer;
+}
+.barra-inferior button svg { width: 24px; height: 24px; fill: currentColor; }
+.barra-inferior button[aria-current="page"] { color: var(--acento); font-weight: 600; }
+
+h1, h2, h3 { margin: 0; }
+h2 { font-size: 1rem; }
+
+/* ---- Barra superior ---- */
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 56px;
+  padding: 4px 8px;
+  padding-top: max(4px, env(safe-area-inset-top));
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+}
+.barra h1 { flex: 1; font-size: 1.2rem; font-weight: 600; padding-left: 8px; }
+
+.icono-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--texto-2);
+  cursor: pointer;
+}
+.icono-btn:hover, .icono-btn:focus-visible { background: var(--fondo); }
+.icono-btn svg { width: 24px; height: 24px; fill: currentColor; }
+
+/* ---- Tarjetas y formulario ---- */
+.tarjeta {
+  background: var(--superficie);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 12px;
+  margin: 8px 0;
+}
+
+.formulario label { display: block; font-size: .8rem; color: var(--texto-2); }
+
+.lugares { position: relative; display: grid; gap: 8px; padding-right: 44px; }
+.intercambiar { position: absolute; right: -4px; top: 50%; transform: translateY(-50%); }
+
+.campo-lugar { position: relative; }
+.fila-entrada { display: flex; gap: 8px; align-items: center; }
+
+input, select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+}
+input:focus, select:focus { outline: 2px solid var(--acento); outline-offset: -1px; }
+input.elegido { border-color: var(--acento); font-weight: 600; }
+
+.fila-fecha { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-top: 10px; }
+.fila-fecha label { flex: 1 1 110px; min-width: 0; }
+.campo-hora {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--texto);
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.opciones { margin-top: 10px; }
+.opciones summary { cursor: pointer; color: var(--acento); min-height: 32px; }
+.opciones label { margin-top: 8px; }
+
+button { font: inherit; }
+.primario, .secundario {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 22px;
+  border: 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+.primario { width: 100%; margin-top: 12px; background: var(--acento); color: var(--acento-texto); }
+.primario:disabled { opacity: .6; cursor: default; }
+.secundario { background: var(--info-fondo); color: var(--info-texto); white-space: nowrap; }
+
+.enlace-btn {
+  border: 0;
+  background: none;
+  color: var(--acento);
+  min-height: 44px;
+  padding: 0 4px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* ---- Casa ---- */
+.acciones-lugar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.acciones-lugar:has(> :not([hidden])) { margin-top: 4px; }
+.chip-accion {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 18px;
+  border: 1px solid var(--borde);
+  background: var(--superficie);
+  color: var(--texto);
+  cursor: pointer;
+}
+.chip-accion svg { width: 18px; height: 18px; fill: var(--acento); }
+.enlace-btn.pequeno { min-height: 36px; font-size: .85rem; }
+.chip-accion:disabled, .sugerencias button:disabled, .lista-paradas button:disabled { opacity: .55; cursor: default; }
+
+/* ---- Sugerencias de paradas ---- */
+.sugerencias {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  max-height: 55vh;
+  overflow-y: auto;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+.sugerencias li + li { border-top: 1px solid var(--borde); }
+.sugerencias button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: none;
+  color: var(--texto);
+  padding: 10px;
+  cursor: pointer;
+}
+.sugerencias button:hover, .sugerencias button:focus-visible { background: var(--fondo); }
+.sug-nombre { font-weight: 600; }
+.sug-detalle { font-size: .8rem; color: var(--texto-2); margin-top: 2px; }
+.sug-vacia { padding: 10px; color: var(--texto-2); }
+
+/* ---- Etiquetas de línea y andar ---- */
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 6px; }
+.chip-linea {
+  display: inline-flex;
+  align-items: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: .85rem;
+  font-weight: 700;
+  justify-content: center;
+  white-space: nowrap;
+}
+button.chip-linea { border: 0; cursor: pointer; min-height: 32px; height: auto; }
+/* Tarjeta de parada: las líneas se tocan para ver su recorrido ("›" y borde al pulsar) */
+.parada-red button.chip-linea::after { content: "›"; margin-left: 4px; font-weight: 400; }
+.parada-red button.chip-linea:active { outline: 2px solid var(--acento); outline-offset: 1px; }
+.mapa-encima[hidden] { display: none; }
+.chip-andar { display: inline-flex; align-items: center; color: var(--andar); font-size: .8rem; }
+.chip-andar svg { width: 20px; height: 20px; fill: currentColor; }
+.separador svg { width: 16px; height: 16px; fill: var(--texto-2); vertical-align: middle; }
+.chip-mas { font-size: .8rem; color: var(--texto-2); }
+
+/* ---- Resultados ---- */
+.estado { color: var(--texto-2); padding: 4px 4px 0; min-height: 1.4em; }
+.estado.error { color: var(--peligro-texto); }
+
+.cabecera-resultados p { margin: 12px 4px 4px; color: var(--texto-2); font-size: .9rem; }
+.orden { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 6px; }
+.chip-orden {
+  flex: none;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
+  border: 1px solid var(--borde);
+  background: var(--superficie);
+  color: var(--texto);
+  cursor: pointer;
+}
+.chip-orden[aria-pressed="true"] { background: var(--info-fondo); color: var(--info-texto); border-color: transparent; font-weight: 600; }
+
+.lista-rutas { list-style: none; margin: 0; padding: 0; }
+.ruta {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 0;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 12px;
+  margin: 8px 0;
+  cursor: pointer;
+}
+.ruta:focus-visible { outline: 2px solid var(--acento); }
+.ruta-fila1 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.ruta-horas { font-size: 1.05rem; font-weight: 600; }
+.ruta-duracion { font-size: 1.05rem; font-weight: 700; white-space: nowrap; }
+.ruta-detalle { font-size: .85rem; color: var(--texto-2); margin-top: 6px; }
+/* Hora de salir con margen; "Vas justo" se marca con los colores de aviso del tema */
+.ruta-salir { font-size: .85rem; font-weight: 600; margin-top: 4px; }
+.ruta-ultima { font-size: .85rem; margin-top: 4px; color: var(--aviso-texto); }
+/* "Ir a casa": desde el GPS hasta la casa, saliendo ahora (como el atajo de Android) */
+.ir-casa { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 8px; font-weight: 600; }
+.ir-casa[hidden] { display: none; }
+.ir-casa svg { width: 18px; height: 18px; fill: currentColor; }
+.ruta-salir.justo { color: var(--aviso-texto); background: var(--aviso-fondo); border-radius: 4px; padding: 2px 6px; display: inline-block; }
+.ruta.ruta-justa { border-left: 6px solid var(--aviso-borde); }
+.dia-sig { font-size: .7rem; vertical-align: super; color: var(--texto-2); margin-left: 1px; }
+
+.nota { font-size: .8rem; color: var(--texto-2); margin: 6px 4px; }
+
+/* ---- Avisos de fecha ---- */
+.aviso-fuerte, .aviso-medio {
+  border-radius: var(--radio);
+  padding: 10px 12px;
+  margin: 8px 0;
+  font-size: .9rem;
+}
+.aviso-fuerte { background: var(--aviso-fondo); color: var(--aviso-texto); border-left: 6px solid var(--aviso-borde); font-weight: 600; }
+.aviso-fuerte.peligro { background: var(--peligro-fondo); color: var(--peligro-texto); border-left-color: var(--peligro-texto); }
+.aviso-medio { background: var(--info-fondo); color: var(--info-texto); }
+.etiquetas-avisos { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
+.etiqueta-discreta { font-size: .75rem; color: var(--texto-2); }
+.etiqueta-discreta summary {
+  display: inline-block;
+  list-style: none;
+  padding: 2px 8px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.etiqueta-discreta summary::-webkit-details-marker { display: none; }
+.etiqueta-discreta p { margin: 4px 2px; }
+
+/* ---- Detalle de una ruta ---- */
+.detalle-cabecera { padding: 4px 4px 0; }
+.detalle-cabecera .ruta-horas { font-size: 1.3rem; }
+.pasos { list-style: none; margin: 8px 0; padding: 0; }
+.paso {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 8px;
+  padding: 8px 0;
+}
+.paso-hora { text-align: right; font-weight: 600; font-size: .9rem; padding-top: 2px; }
+.paso-cuerpo { border-left: 4px solid var(--borde); padding: 0 0 0 12px; }
+.paso-cuerpo.andar { border-left-style: dotted; border-left-color: var(--andar); }
+.paso-titulo { font-weight: 600; }
+.paso-texto { font-size: .9rem; color: var(--texto-2); }
+.paso-espera { font-size: .85rem; color: var(--texto-2); padding: 2px 0 2px 76px; }
+
+/* ---- Fuentes ---- */
+.fuentes dt { font-weight: 600; margin-top: 10px; }
+.fuentes dd { margin: 2px 0 0; color: var(--texto-2); font-size: .9rem; }
+.fuentes a { color: var(--acento); }
+.lista-simple { margin: 4px 0; padding-left: 18px; font-size: .85rem; color: var(--texto-2); }
+
+/* ---- Diálogos ---- */
+.dialogo {
+  width: min(640px, 100vw);
+  max-width: 100vw;
+  height: min(90vh, 900px);
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 16px 16px 0 0;
+  background: var(--superficie);
+  color: var(--texto);
+}
+.dialogo::backdrop { background: rgba(0, 0, 0, .45); }
+.dialogo-cabecera { display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 12px; border-bottom: 1px solid var(--borde); }
+.dialogo-cabecera h2 { flex: 1; }
+.dialogo-cuerpo { padding: 8px 12px 24px; overflow-y: auto; height: calc(100% - 57px); }
+.dialogo-cuerpo h3 { font-size: .9rem; color: var(--texto-2); margin: 12px 0 6px; }
+.lista-paradas { list-style: none; margin: 0; padding: 0; }
+.lista-paradas button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--borde);
+  background: none;
+  color: var(--texto);
+  min-height: 44px;
+  padding: 8px 4px;
+  cursor: pointer;
+}
+.lista-paradas button:hover { background: var(--fondo); }
+.explicacion p { margin: 6px 0; }
+.explicacion p.sangria { padding-left: 12px; color: var(--texto-2); font-size: .9rem; }
+
+.explicar label { display: block; font-weight: 600; margin-bottom: 6px; }
+
+/* ---- Selector de hora ----
+   Columna: cabecera y botones de alto fijo; la esfera se encoge con lo que quede. Los textos
+   tienen un máximo ligado a la pantalla (vw/vh), para que los botones quepan siempre aunque
+   el sistema tenga la letra grande. */
+.reloj {
+  width: min(340px, calc(100vw - 16px));
+  max-width: none;
+  max-height: calc(100dvh - 16px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--superficie);
+  color: var(--texto);
+}
+.reloj[open] { display: flex; flex-direction: column; }
+.reloj::backdrop { background: rgba(0, 0, 0, .45); }
+.reloj-cabecera { flex: none; display: flex; align-items: center; gap: 2px; padding: min(12px, 2vh) 12px; }
+.reloj-cifra {
+  border: 0;
+  border-radius: 8px;
+  padding: 2px 8px;
+  background: none;
+  color: var(--texto-2);
+  font-size: min(2.5rem, 13vw, 11vh);
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.reloj-cifra[aria-pressed="true"] { background: var(--info-fondo); color: var(--info-texto); }
+.reloj-puntos { font-size: min(2.5rem, 13vw, 11vh); line-height: 1.3; color: var(--texto-2); }
+.reloj-ahora, .reloj-accion {
+  border: 0;
+  background: none;
+  color: var(--acento);
+  font-size: min(1rem, 5vw, 7vh);
+  font-weight: 600;
+  min-height: min(48px, 16vh);
+  cursor: pointer;
+}
+.reloj-ahora { margin-left: auto; padding: 0 8px; }
+.reloj-esfera { flex: 0 1 300px; min-height: 0; width: 100%; padding: 0 12px; touch-action: none; user-select: none; -webkit-user-select: none; outline-offset: -4px; }
+.reloj-fondo { fill: var(--fondo); }
+.reloj-aguja { stroke: var(--acento); stroke-width: 2; }
+.reloj-centro { fill: var(--acento); }
+.reloj-punto { fill: var(--acento-texto); }
+.reloj-numero { fill: var(--texto); font-size: 13px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.reloj-numero.interior { fill: var(--texto-2); font-size: 11px; }
+.reloj-numero.activo { fill: var(--acento-texto); font-weight: 700; }
+.reloj-botones { flex: none; display: flex; border-top: 1px solid var(--borde); }
+.reloj-accion { flex: 1 1 0; min-width: 0; padding: 0 4px; }
+
+/* ---- Mapa ---- */
+.ver-mapa { display: inline-flex; align-items: center; justify-content: center; width: 100%; margin-top: 8px; }
+.ver-mapa svg { width: 20px; height: 20px; fill: currentColor; margin-right: 6px; }
+body.modo-mapa { overflow: hidden; display: flex; flex-direction: column; height: calc(100dvh - var(--alto-barra-inferior)); }
+/* Mapa sin ruta: sin lista, todo el alto para el mapa */
+#mapa-contenido.sin-ruta .mapa-lista { display: none; }
+.sitio-cabecera { display: flex; align-items: center; gap: 4px; }
+.sitio-cabecera .sitio-nombre { flex: 1; }
+.estrella-fav { color: var(--acento); }
+body.modo-mapa .barra { flex: none; }
+body.modo-mapa main { flex: 1; min-height: 0; width: 100%; max-width: none; padding: 0; }
+#vista-mapa, #mapa-contenido { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+#mapa-contenido { flex: 1; position: relative; }
+.mapa { flex: 1 1 58%; min-height: 45%; background: var(--fondo); z-index: 0; }
+/* Recorrido de una línea vista desde la tarjeta de parada: etiqueta, destino y "Quitar" */
+.mapa-linea { flex: none; display: flex; align-items: center; gap: 8px; padding: 4px 6px 4px 12px; font-size: .9rem; background: var(--superficie); border-top: 1px solid var(--borde); }
+.mapa-linea-texto { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Las horas no se recortan: si no cabe, se corta el destino */
+.mapa-linea-horas { flex: none; white-space: nowrap; font-weight: 600; }
+.mapa-linea-horas:empty { display: none; }
+.mapa-linea .icono-btn { flex: none; }
+.mapa-aviso { flex: none; padding: 6px 12px; font-size: .8rem; background: var(--info-fondo); color: var(--info-texto); }
+.mapa-lista { flex: 0 1 42%; min-height: 0; overflow-y: auto; background: var(--superficie); padding: 4px 12px 24px; border-top: 1px solid var(--borde); }
+.mapa-tramo { padding: 10px 0 4px; font-size: .9rem; }
+.mapa-salir { font-weight: 600; }
+.mapa-salir.justo { color: var(--aviso-texto); }
+.mapa-paradas { list-style: none; margin: 0; padding: 0 0 0 6px; }
+.mapa-parada { display: block; width: 100%; min-height: 40px; padding: 4px 8px; border: 0; border-left: 3px solid var(--borde); background: none; color: var(--texto-2); text-align: left; cursor: pointer; }
+.mapa-parada.subida { color: var(--texto); border-left-color: var(--acento); }
+.mapa-parada.bajada { color: var(--peligro-texto); background: var(--peligro-fondo); border-left: 6px solid var(--peligro-texto); font-weight: 700; }
+/* Seguimiento en ruta: paradas pasadas con el color de texto y la barra azul hasta la última */
+.mapa-parada.pasada { color: var(--texto); border-left-color: var(--acento); }
+.mapa-parada.bajada.pasada, .mapa-parada.trasbordo.pasada { border-left-color: var(--acento); }
+.seg-hora { font-size: .8rem; color: var(--texto-2); white-space: nowrap; }
+.mapa-parada.pasada .seg-hora { color: var(--texto); }
+.seg-desfase { font-weight: 600; }
+.seguimiento { padding: 8px 0 4px; border-bottom: 1px solid var(--borde); }
+.seguimiento p { margin: 2px 0; }
+.seg-fase { font-weight: 600; }
+.seg-llegada { font-size: .9rem; }
+/* Tarjeta flotante sobre el mapa, arriba (a la derecha quedan los botones de ubicación y brújula) */
+.seg-tarjeta { position: absolute; z-index: 3; top: 12px; left: 12px; right: 68px; padding: 8px 12px; border-radius: var(--radio); box-shadow: 0 1px 4px rgb(0 0 0 / .4); color: var(--texto); background: var(--superficie); }
+.seg-tarjeta[hidden] { display: none; }
+.seg-tarjeta p { margin: 0; }
+.seg-tarjeta p[hidden] { display: none; }
+.seg-tarjeta-cabecera { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; line-height: 1.3; }
+.seg-tarjeta-titulo { font-size: 1.05rem; font-weight: 700; white-space: nowrap; }
+.seg-tarjeta-llegada { font-size: .85rem; font-weight: 600; white-space: nowrap; }
+.seg-tarjeta-llegada[hidden] { display: none; }
+/* La parada, en 2 líneas como mucho (con "…" si no cabe) */
+.seg-tarjeta-detalle { font-size: .9rem; line-height: 1.3; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.seg-tarjeta[data-tipo="preparate"] { color: var(--preparate-texto); background: var(--preparate-fondo); }
+.seg-tarjeta[data-tipo="timbre"] { color: var(--timbre-texto); background: var(--timbre-fondo); }
+.seg-tarjeta[data-tipo="trasbordo"] { color: var(--peligro-texto); background: var(--peligro-fondo); border-left: 6px solid var(--peligro-texto); }
+.seg-tarjeta[data-tipo="sin_senal"] { color: var(--info-texto); background: var(--info-fondo); }
+/* "Avisarme", flotando abajo a la izquierda del mapa (encima de la línea de la atribución) */
+.mapa-botones { position: absolute; z-index: 2; left: 12px; bottom: 30px; display: flex; align-items: center; gap: 10px; }
+.seg-avisarme { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 18px; border: 1px solid var(--acento); border-radius: 22px; background: var(--superficie); color: var(--acento); font: inherit; font-weight: 600; box-shadow: 0 1px 4px rgb(0 0 0 / .4); cursor: pointer; }
+.mapa-recalcular { order: 1; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--borde); border-radius: 50%; background: var(--superficie); color: var(--acento); box-shadow: 0 1px 4px rgb(0 0 0 / .4); cursor: pointer; }
+/* Botón de los roces: a la derecha de la fila (order), con la línea que va encima */
+.mapa-encima { order: 2; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--borde); border-radius: 22px; background: var(--superficie); color: var(--texto-2); box-shadow: 0 1px 4px rgb(0 0 0 / .4); cursor: pointer; }
+.mapa-encima svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+.mapa-recalcular svg { width: 24px; height: 24px; fill: currentColor; }
+.seg-avisarme svg { width: 20px; height: 20px; fill: currentColor; }
+.seg-avisarme[aria-pressed="true"] { background: var(--acento); color: var(--acento-texto); }
+.mapa-parada.trasbordo { color: var(--aviso-texto); background: var(--aviso-fondo); border-left-color: var(--aviso-borde); }
+.maplibregl-map { font: inherit; }
+/* Ventanas del mapa (sitio, punto del mapa y parada) y atribución: MapLibre las trae en blanco fijo */
+.maplibregl-popup-content { color: var(--texto); background: var(--superficie); padding: 10px 26px 10px 12px; box-shadow: 0 1px 4px rgb(0 0 0 / .4); }
+.maplibregl-popup-anchor-top .maplibregl-popup-tip, .maplibregl-popup-anchor-top-left .maplibregl-popup-tip,
+.maplibregl-popup-anchor-top-right .maplibregl-popup-tip { border-bottom-color: var(--superficie); }
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip, .maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
+.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip { border-top-color: var(--superficie); }
+.maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: var(--superficie); }
+.maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: var(--superficie); }
+.maplibregl-popup-close-button { color: var(--texto-2); }
+.maplibregl-ctrl.maplibregl-ctrl-attrib { background-color: light-dark(rgb(255 255 255 / .7), rgb(30 31 34 / .8)); color: var(--texto-2); }
+.maplibregl-ctrl-attrib a { color: var(--texto); }
+.maplibregl-popup-content .texto-parada, .maplibregl-popup-content .dia-sig { color: inherit; }
+.mapa-ubicacion { position: absolute; z-index: 2; top: 12px; right: 12px; width: 44px; height: 44px; padding: 10px; border: 0; border-radius: 50%; background: var(--superficie); color: var(--texto-2); box-shadow: 0 1px 4px rgb(0 0 0 / .4); cursor: pointer; }
+.mapa-ubicacion svg { width: 24px; height: 24px; fill: currentColor; }
+.mapa-ubicacion[aria-pressed="true"] { color: var(--acento); }
+.mapa-brujula { position: absolute; z-index: 2; top: 64px; right: 12px; width: 44px; height: 44px; padding: 10px; border: 0; border-radius: 50%; background: var(--superficie); color: light-dark(#d93025, #f28b82); box-shadow: 0 1px 4px rgb(0 0 0 / .4); cursor: pointer; }
+.mapa-brujula[hidden] { display: none; }
+.mapa-brujula svg { width: 24px; height: 24px; fill: currentColor; transition: transform .1s linear; }
+.sitio-nombre { font-size: .95rem; }
+.sitio-tipo { color: var(--texto-2); font-size: .8rem; }
+.sitio-botones { display: flex; gap: 6px; margin-top: 8px; }
+.sitio-botones button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 38px; padding: 0 8px;
+  color: var(--acento); background: var(--superficie); border: 1px solid var(--borde); border-radius: 19px; font-size: .85rem; }
+.sitio-botones svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.parada-lineas { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.parada-lineas:empty { display: none; }
+/* Las salidas se desplazan dentro de la tarjeta: en un intercambiador hay muchas líneas */
+.parada-salidas { overflow-y: auto; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--borde); } /* max-height, según el alto del mapa (mapa.js) */
+.parada-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.parada-lista li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; font-size: .85rem; }
+.parada-destino { flex: 1; min-width: 6em; color: var(--texto-2); }
+.parada-horas { width: 100%; font-variant-numeric: tabular-nums; }
+.parada-red .nota { margin: 6px 0 0; font-size: .75rem; color: var(--texto-2); }
+.maplibregl-ctrl-attrib { font-size: 11px; white-space: nowrap; }
+
+/* ---- Rutas agrupadas por la guagua más larga ---- */
+.grupo-rutas + .grupo-rutas { margin-top: 4px; }
+.ruta-marca { font-size: .75rem; font-weight: 600; color: var(--acento); margin-bottom: 4px; }
+.mas-formas > summary { cursor: pointer; color: var(--acento); font-size: .9rem; min-height: 36px; display: flex; align-items: center; padding: 0 8px; }
+.mas-formas > .lista-rutas { margin-left: 12px; }
+.li-ver-mas { text-align: center; margin: 8px 0; }
+
+/* ---- Favoritos y sitios en el buscador ---- */
+.sugerencias .sug-con-icono { display: flex; align-items: flex-start; gap: 10px; }
+.sug-icono svg { width: 22px; height: 22px; fill: currentColor; display: block; margin-top: 1px; }
+.sug-icono.favorito { color: #f9ab00; }
+.sug-icono.sitio-hospital, .sug-icono.sitio-clinic { color: light-dark(#c5221f, #ff8a80); }
+.sug-icono.sitio-mall { color: light-dark(#1967d2, #8ab4f8); }
+.sug-icono.sitio-pharmacy, .sug-icono.sitio-parque { color: light-dark(#188038, #81c995); }
+.sug-icono.sitio-hotel { color: light-dark(#8d5a2b, #d7a86e); }
+.sug-icono.sitio-estacion, .sug-icono.sitio-oficina, .sug-icono.sitio-universidad, .sug-icono.sitio-deporte { color: light-dark(#5f6368, #bdc1c6); }
+.sug-icono.sitio-puerto, .sug-icono.sitio-aeropuerto, .sug-icono.sitio-playa { color: light-dark(#1a73e8, #8ab4f8); }
+.sug-icono.sitio-museo, .sug-icono.sitio-mercado, .sug-icono.sitio-teatro { color: light-dark(#a142f4, #d7aefb); }
+.chip-accion[data-guardar] svg { fill: #f9ab00; }
+.favorito-acciones { display: flex; align-items: center; gap: 4px; margin-left: -10px; }
+.favorito-ir, .favorito-casa { color: var(--acento); }
+.lista-favoritos { list-style: none; margin: 0; padding: 0; }
+.favorito { display: flex; align-items: flex-start; gap: 4px; padding: 8px 0; border-top: 1px solid var(--borde); }
+.favorito:first-child { border-top: 0; }
+.favorito-texto { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.favorito-botones { display: flex; flex-wrap: wrap; justify-content: flex-end; max-width: 50%; }
+.favorito-botones .icono-btn:disabled { opacity: .35; cursor: default; }
+.favorito-aviso { margin-top: 4px; font-size: .8rem; color: var(--peligro-texto); }
+.botones-dialogo { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 12px; }
+.botones-dialogo .primario { width: auto; margin-top: 0; }
+#dlg-nombre { height: auto; }
+#dlg-nombre input { width: 100%; min-height: 44px; margin-top: 4px; }
+.sitio .enlace-btn { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; color: var(--acento); }
+/* ---- Tema ---- */
+.sitio .enlace-btn svg { width: 18px; height: 18px; fill: #f9ab00; }
+
+/* Aviso fijo "Viaje en curso" (abajo, encima de la barra inferior si la hay) */
+.viaje-en-curso {
+  position: fixed; left: 8px; right: 8px; bottom: calc(8px + var(--alto-barra-inferior, 0px)); z-index: 6;
+  padding: 12px 14px; border: none; border-radius: var(--radio); box-shadow: var(--sombra);
+  background: var(--acento); color: var(--acento-texto); font: inherit; font-weight: 600; text-align: left;
+}
+
+/* App nativa: diálogo de ajustes del móvil */
+.lista-ajustes { padding-left: 20px; }
+.lista-ajustes li { margin: 10px 0; }
+.lista-ajustes button { display: block; margin-top: 6px; }
+.aj-estado { color: var(--texto-2); }
+
+/* Pantalla "i": detalles técnicos plegados */
+.detalles-tecnicos { margin-top: 8px; }
+.detalles-tecnicos summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; color: var(--acento); }
