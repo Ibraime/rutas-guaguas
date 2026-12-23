@@ -1,0 +1,15 @@
+# Text files are stored with LF; scripts keep the line ending their shell needs.
+* text=auto
+*.bat text eol=crlf
+gradlew text eol=lf
+
+*.bin binary
+*.gz binary
+*.jar binary
+*.jpg binary
+*.ogg binary
+*.pbf binary
+*.pdf binary
+*.png binary
+*.pmtiles binary
+*.wav binary

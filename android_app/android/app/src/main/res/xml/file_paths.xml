@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lo que puede compartir el FileProvider: solo la carpeta donde Capacitor deja la foto cuando un
+     campo de fichero pide la cámara (BridgeWebChromeClient, su único uso). La app no tiene ninguno. -->
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <external-files-path name="fotos" path="Pictures/" />
+</paths>

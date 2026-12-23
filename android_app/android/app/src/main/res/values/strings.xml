@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Guaguas</string>
+    <string name="title_activity_main">Guaguas</string>
+    <string name="package_name">local.rutasguaguas</string>
+    <string name="custom_url_scheme">local.rutasguaguas</string>
+    <!-- Icono pequeño de la notificación fija del GPS en segundo plano (plugin de Capacitor) -->
+    <string name="capacitor_background_geolocation_notification_icon">drawable/ic_aviso</string>
+    <!-- Atajo al mantener pulsado el icono (res/xml/atajos.xml) -->
+    <string name="atajo_casa">Ir a casa</string>
+    <string name="atajo_casa_largo">Ir a casa desde aquí</string>
+</resources>

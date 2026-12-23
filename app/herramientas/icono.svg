@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Icono de la app (dibujo propio): guagua de frente por un muelle de madera al atardecer.
+       El diseño es el cuadro 0-512; cielo, mar y muelle siguen por fuera para los iconos con
+       margen (adaptativo de Android y maskable). La guagua es el icono "directions_bus" de
+       Material Design (licencia Apache 2.0). Lo rasteriza generar_iconos.mjs. -->
+  <defs>
+    <linearGradient id="cielo" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="512">
+      <stop offset="0" stop-color="#ff7043"/>
+      <stop offset="1" stop-color="#ffca28"/>
+    </linearGradient>
+  </defs>
+  <rect x="-300" y="-300" width="1112" height="560" fill="url(#cielo)"/>
+  <circle cx="256" cy="250" r="150" fill="#fff3c4"/>
+  <rect x="-300" y="260" width="1112" height="560" fill="#0277bd"/>
+  <path d="M60 310h120M300 310h150M140 350h230M-120 330h100M540 330h120" stroke="#4fc3f7" stroke-width="10" stroke-linecap="round"/>
+  <path d="M201 260h110l383 552H-182z" fill="#8d5a2b"/>
+  <g stroke="#5d3a1a">
+    <path d="M187.1 280H324.9" stroke-width="3.6"/>
+    <path d="M166.3 310H345.7" stroke-width="4.4"/>
+    <path d="M138.5 350H373.5" stroke-width="5.5"/>
+    <path d="M103.8 400H408.2" stroke-width="6.9"/>
+    <path d="M55.2 470H456.8" stroke-width="8.8"/>
+    <path d="M-14.3 570H526.3" stroke-width="11.6"/>
+    <path d="M-118.5 720H630.5" stroke-width="15.8"/>
+  </g>
+  <ellipse cx="256" cy="430" rx="112.5" ry="16.25" fill="#3e2723" opacity=".45"/>
+  <rect x="174.75" y="236.25" width="162.5" height="75" fill="#ffe082"/>
+  <path transform="translate(106 167.5) scale(12.5)" fill="#3e2723" d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z"/>
+  <circle cx="199.75" cy="361.25" r="13.75" fill="#fff59d"/>
+  <circle cx="312.25" cy="361.25" r="13.75" fill="#fff59d"/>
+</svg>

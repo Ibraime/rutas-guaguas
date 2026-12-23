@@ -1,0 +1,9 @@
+{
+  "appId": "local.rutasguaguas",
+  "appName": "Guaguas",
+  "webDir": "publicar",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

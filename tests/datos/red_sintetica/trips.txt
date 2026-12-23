@@ -1,0 +1,16 @@
+route_id,service_id,trip_id,trip_headsign
+L1,LA,T1a,Cruce
+L1,LA,T1b,Cruce
+L1,FE,T1f,Cruce
+L2,LA,T2a,Destino
+L2,LA,T2b,Destino
+L2,FE,T2f,Destino
+L3,LA,T3a,Destino
+L4,LA,T4a,Fuente
+L5,LA,T5a,Destino
+L6,LA,T6a,Quiosco
+L7,LA,T7a,Hospital
+L7,LA,T7vacio,Hospital
+L7,XX,T7sinservicio,Hospital
+L7,LA,T7corto,Hospital
+L8,LA,T8a,Mercado

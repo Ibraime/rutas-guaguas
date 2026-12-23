@@ -1,0 +1,3 @@
+service_id,date,exception_type
+LA,20260101,2
+FE,20260101,1

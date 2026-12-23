@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sustituye al layout del mismo nombre de Capacitor: la misma pantalla con WebViewViva (sigue
+     ejecutando el JS con el móvil bloqueado durante un viaje con avisos; ver WebViewViva.java). -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <local.rutasguaguas.WebViewViva
+        android:id="@+id/webview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,184 @@
+# Configuración del planificador de guaguas.
+# Las rutas relativas se resuelven desde la carpeta raíz del proyecto.
+# Valores marcados como "provisional" están pendientes de confirmar o calibrar.
+
+[proyecto]
+# User-Agent honesto: identifica el proyecto y su uso. Sin datos personales.
+user_agent = "rutas-guaguas/0.1 (planificador de trayectos sin fines comerciales)"
+
+[rutas]
+crudo = "datos/crudo"
+gtfs = "datos/gtfs"
+app = "datos/app"
+herramientas = "herramientas"
+
+[municipales]
+url = "https://www.guaguas.com/transit/google_transit.zip"
+timeout_s = 30
+reintentos = 3              # intentos totales, no adicionales
+espera_reintento_s = 5      # se duplica en cada reintento
+tamano_maximo_mb = 50       # límite de descarga (el ZIP actual ocupa ~1,1 MB)
+tamano_maximo_extraido_mb = 300   # protección contra ZIP bomb (el actual descomprime ~7 MB)
+
+[calendario]
+# Fechas de consulta de la app y de los servicios que exporta.
+inicio = "2026-01-01"
+fin = "2027-12-31"      # último año con los festivos cargados (datos/festivos_extra.csv)
+
+[validador]
+version = "8.0.1"
+jar = "herramientas/gtfs-validator-8.0.1-cli.jar"
+url_jar = "https://github.com/MobilityData/gtfs-validator/releases/download/v8.0.1/gtfs-validator-8.0.1-cli.jar"
+sha256_jar = "19293ddd9b6f954f216d4f12054bd8a3232921751c4484339e339764a91000e2"
+# Ruta a un java.exe concreto (17+). Vacío = buscar en JAVA_HOME y luego en PATH.
+java = ""
+java_version_minima = 17
+pais = "es"
+timeout_s = 600
+
+[festivos]
+# Calendarios base que se aplicarán (se implementan en fases posteriores).
+base = ["nacional", "autonomico_canarias"]
+# Excepciones editables a mano; también completan festivos que falten en los GTFS.
+fichero_extra = "datos/festivos_extra.csv"
+
+[trasbordos]
+minimo_misma_parada_min = 2
+# Margen extra al subir a una guagua con hora estimada, o al bajar de ella, para un operador que solo
+# publica la salida de cabecera: [trasbordos.margen_subida_estimada] y [trasbordos.margen_llegada_estimada],
+# con desde_min_cabecera (minutos desde la cabecera) y margen_min. Sin ellas, no hay margen extra.
+
+[andando]
+velocidad_kmh = 4.5
+factor_linea_recta = 1.3
+radio_origen_destino_m = 600
+radio_trasbordo_m = 500
+# Origen y destino: se busca 2 veces, con las paradas cercanas (radio_trasbordo_m, o
+# radio_origen_destino_m si es un punto) y con las de hasta este radio. Se juntan los resultados.
+radio_acceso_m = 800
+# Máximo de CADA tramo andando (acceso, trasbordo, final o "todo andando"). La suma de
+# tramos no tiene límite. Sustituye a max_todo_andando_min.
+max_tramo_min = 20
+# "Sal a las HH:MM (N min de margen)" en la tarjeta (solo en pantalla, el router no lo usa):
+# margen antes de una guagua con hora publicada. Con hora estimada (≈), el de
+# [trasbordos.margen_subida_estimada] (2, 5 u 8 min según los minutos desde la cabecera).
+margen_salida_min = 2
+
+[consulta]
+# Se descartan los itinerarios que salen más de estas horas después de la hora pedida
+# (p. ej. una línea nocturna cuando se consulta por la mañana).
+horizonte_h = 6
+# Se muestran todas las rutas que llegan como mucho esto después de la mejor.
+ventana_min = 30
+# Ejecuciones forzadas (1ª línea x última línea). Si las parejas superan este número
+# (p. ej. en San Telmo), se fuerza solo la 1ª línea y, aparte, solo la última.
+max_parejas = 80
+# Plan B: cada línea que no va directa y tiene una parada a la que se llega andando desde el origen
+# sale con sus trasbordos (sin las líneas de la 1.ª opción), aunque sea más lenta, si llega como
+# mucho esto después de la mejor.
+plan_b_max_min = 60
+# Máximo andando hasta la parada de una línea de plan B (nunca más que [andando] max_tramo_min).
+# Con 20 salían hasta 22 tarjetas desde un punto; con 13, de 9 a 16.
+plan_b_acceso_max_min = 13
+# De los trasbordos de una misma línea de plan B se quitan los que andan más de estos minutos más
+# que otro que llega igual o antes.
+plan_b_andar_min = 8
+# Se descarta una ruta de 2 o más guaguas si una de ellas se puede sustituir andando por un
+# camino real conocido de hasta sustituible_max_min, llegando como mucho sustituible_margen_min
+# más tarde y andando como mucho sustituible_extra_min más. Los mismos límites valen para bajarse
+# antes de la penúltima guagua y andar hasta el destino (rutas que se pasan de largo y vuelven).
+sustituible_max_min = 20
+sustituible_margen_min = 2
+sustituible_extra_min = 3
+
+[osm]
+# Extracto de OpenStreetMap (ODbL) de Geofabrik. El de "europe/spain/canarias" da 404;
+# Geofabrik publica Canarias en "africa/canary-islands/" (la ruta antigua, "africa/" a secas,
+# redirige). "latest" redirige al fichero con fecha. Se comprueba con su .md5.
+url = "https://download.geofabrik.de/africa/canary-islands/canary-islands-latest.osm.pbf"
+url_md5 = "https://download.geofabrik.de/africa/canary-islands/canary-islands-latest.osm.pbf.md5"
+host_permitido = "download.geofabrik.de"
+timeout_s = 60
+tamano_maximo_mb = 300       # el actual ocupa ~58 MB
+# Recorte de Gran Canaria (sur, oeste, norte, este) con algo de margen.
+bbox = [27.70, -15.90, 28.20, -15.33]
+# Carpeta de datos derivados (redes extraídas y cachés de caminos). Se regenera.
+carpeta_trabajo = "datos/osm"
+crs_metrico = "EPSG:32628"   # UTM 28N: distancias en metros para proyectar paradas
+
+[osm.trazados]
+# Recorridos por carretera de un operador que no publica los suyos (pipeline/trazados.py).
+factor_maximo = 5.0          # carretera > 5 x línea recta -> se marca y se usa la línea recta
+# ... pero solo si además la carretera supera a la línea recta en más de esto (un rodeo de
+# 260 m en 52 m de recta es normal en una calle; no merece revisión).
+desvio_minimo_m = 500
+dist_parada_via_aviso_m = 80 # parada a más de esto de una vía para guaguas -> se marca
+# Cada parada se proyecta a hasta candidatas_max aristas aptas para guaguas a menos de
+# radio_candidatas_m (si no hay ninguna, a la más cercana). En cada patrón se elige la
+# combinación que da el recorrido más corto (contando de la parada a su vía), la misma
+# para una parada como destino de un tramo y origen del siguiente.
+candidatas_max = 3
+radio_candidatas_m = 80
+simplificar_m = 3            # Douglas-Peucker del trazado guardado en shapes.txt
+# Municipales: una parada a más de esto de su shape no se usa para calibrar.
+dist_parada_shape_max_m = 60
+
+[osm.peatonal]
+# Trasbordos andando por calles reales (pipeline/trasbordos_peatonales.py).
+corte_m = 3000               # camino real más largo que esto: el par no tiene trasbordo a pie (fuente "lejos")
+simplificar_m = 5
+enganche_m = 30              # paradas: vías candidatas a esta distancia (osm_red.insertar_pie)
+enganche_varias_m = 15       # paradas: enganche a todas las vías a esta distancia, cada una con su coste (osm_red.enganchar_pie)
+factor_virtual = 1.3         # cruce virtual (paso de peatones que falta en OSM): recta x esto
+enlaces = "datos/enlaces_peatonales.csv"   # enlaces a pie puestos a mano (mandan sobre OSM)
+caminos = "datos/caminos_peatonales.csv"   # caminos a pie que faltan en OSM, con su trazado (como una acera más)
+
+[correcciones]
+destinos = "datos/correcciones_destinos.csv"
+
+[mapa]
+# Fondo de mapa dentro del móvil (pipeline/extraer_mapa.py): extracto de Gran Canaria
+# (recorte [osm] bbox) del mapa diario de Protomaps (datos OSM, ODbL).
+sin_conexion = true
+url_lista = "https://build-metadata.protomaps.dev/builds.json"
+url_base = "https://build.protomaps.com/"
+zoom_max = 15               # ~15 MB (hasta 14 serían ~7 MB)
+timeout_s = 60
+pausa_s = 0.2               # entre peticiones
+carpeta = "datos/mapa"
+# Douglas-Peucker de los trazados y los caminos a pie que se dibujan en el móvil
+simplificar_m = 5
+
+[app]
+# Aviso en el buscador para actualizar los datos (actualizar_movil.bat en la raíz): discreto si
+# los datos tienen más de aviso_antiguos_dias; fuerte si faltan aviso_fin_dias o menos para el
+# fin de su rango (o si ya ha pasado).
+aviso_antiguos_dias = 30
+aviso_fin_dias = 14
+
+[origen]
+# "todas_en_radio": con GPS se usan todas las paradas dentro de radio_origen_destino_m.
+modo_gps = "todas_en_radio"
+
+[gps]
+# Trayectos grabados con el GPS del móvil (python -m pipeline.analizar_gps). Son datos
+# personales: la carpeta no va al repositorio ni se publica.
+carpeta = "movil_gps"
+salida = "datos/logs"        # gps_paradas.csv, gps_detenciones.csv, gps_procesados.json
+dist_recorrido_m = 35        # punto a más de esto del recorrido: no va en esa guagua
+v_guagua_ms = 4.0            # en marcha (andando no se llega)
+v_parado_ms = 1.0            # por debajo, parado
+min_parado_s = 3             # detención más corta que cuenta
+radio_parada_m = 40          # detención a menos de esto (sobre el recorrido) = en la parada
+fin_parado_m = 20            # la grabación acaba parada a menos de esto de la bajada: esa parada tiene hora real
+hueco_s = 5                  # sin puntos durante más de esto = hueco de señal
+max_fuera_s = 240            # en guagua, puntos fuera del recorrido como mucho este tiempo seguido (GPS entre edificios)
+margen_nota_s = 120          # una nota (waypoint) corta el trayecto en la detención en parada a menos de esto de su hora
+# B2 (hipótesis, sin confirmar): reparto del tiempo de cabecera a final de Municipales
+b2_velocidad_kmh = 20.5
+b2_segundos_parada = 27
+
+[android]
+# App nativa (android_app/, Capacitor): python -m pipeline.app_android
+jdk = "C:/Program Files/Android/Android Studio/jbr"                       # JDK de Android Studio (Gradle necesita javac)
+firma = "~/claves/rutas_guaguas/firma.properties"   # clave de release y contraseñas, FUERA del repo

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Atajos al mantener pulsado el icono de la app. "Ir a casa" abre MainActivity con la acción
+     IR_A_CASA (Nativo.ACCION_CASA); la web calcula la ruta desde el GPS hasta la casa marcada. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="ir_a_casa"
+        android:enabled="true"
+        android:icon="@drawable/ic_atajo_casa"
+        android:shortcutShortLabel="@string/atajo_casa"
+        android:shortcutLongLabel="@string/atajo_casa_largo">
+        <intent
+            android:action="local.rutasguaguas.IR_A_CASA"
+            android:targetPackage="local.rutasguaguas"
+            android:targetClass="local.rutasguaguas.MainActivity" />
+    </shortcut>
+</shortcuts>

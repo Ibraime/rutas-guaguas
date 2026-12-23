@@ -1,0 +1,4 @@
+stop_id,stop_name,stop_lat,stop_lon
+A,Parada A,28.1000,-15.4200
+B,Parada B,28.1050,-15.4150
+C,Parada C,28.1100,-15.4100

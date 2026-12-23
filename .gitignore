@@ -1,0 +1,35 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Downloaded or generated data (rebuilt by the pipeline).
+datos/crudo/
+datos/gtfs/
+datos/app/
+datos/osm/
+datos/mapa/
+datos/publicar/
+datos/pruebas/
+datos/logs/
+
+# Tool binaries (e.g. the GTFS validator .jar).
+herramientas/*
+!herramientas/.gitkeep
+
+# GPS tracks recorded with the phone: personal data, never committed.
+movil_gps/
+
+# Android app: dependencies, build output and the web app copied into the APK.
+android_app/node_modules/
+android_app/publicar/
+android_app/android/.gradle/
+android_app/android/build/
+android_app/android/local.properties
+android_app/android/app/build/
+android_app/android/app/src/main/assets/public/
+android_app/android/capacitor-cordova-android-plugins/
+
+# Signing keys.
+*.jks
+*.keystore
