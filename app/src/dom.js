@@ -156,12 +156,14 @@ export function textoHora(seg, estimada) {
 }
 
 /**
- * Duración legible ("51 min", "1 h 25 min").
- * @param {number} seg segundos.
+ * Duración legible entre 2 horas ("51 min", "1 h 25 min"). Es la resta de las horas tal como se
+ * ven, sin segundos: de 11:13 a 11:55 siempre son 42 min.
+ * @param {number} desde segundos de la primera hora.
+ * @param {number} hasta segundos de la segunda.
  * @returns {string}
  */
-export function duracion(seg) {
-  const min = Math.round(seg / 60);
+export function duracion(desde, hasta) {
+  const min = Math.floor(hasta / 60) - Math.floor(desde / 60);
   if (min < 60) return `${min} min`;
   return `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60} min` : ""}`;
 }

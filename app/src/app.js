@@ -816,7 +816,7 @@ function botonRuta(it, i, marcas = []) {
     marcas.length ? el("div", { clase: "ruta-marca", texto: marcas.join(" · ") }) : null,
     el("div", { clase: "ruta-fila1" }, [
       el("span", { clase: "ruta-horas" }, [nodoHora(it.salida, it.salida_estimada), " – ", nodoHora(it.llegada, it.llegada_estimada)]),
-      el("span", { clase: "ruta-duracion", texto: duracion(it.duracion) }),
+      el("span", { clase: "ruta-duracion", texto: duracion(it.salida, it.llegada) }),
     ]),
     segmentos,
     el("div", { clase: "ruta-detalle", texto: partes.join(" · ") }),
@@ -847,7 +847,7 @@ function abrirDetalle(i, historial = true) {
   v.append(el("div", { clase: "detalle-cabecera" }, [
     el("div", { clase: "ruta-fila1" }, [
       el("span", { clase: "ruta-horas" }, [nodoHora(it.salida, it.salida_estimada), " – ", nodoHora(it.llegada, it.llegada_estimada)]),
-      el("span", { clase: "ruta-duracion", texto: duracion(it.duracion) }),
+      el("span", { clase: "ruta-duracion", texto: duracion(it.salida, it.llegada) }),
     ]),
     el("p", { clase: "nota", texto: `${estado.plan.origen.nombre} → ${estado.plan.destino.nombre}` }),
   ]));
@@ -861,7 +861,7 @@ function abrirDetalle(i, historial = true) {
     const prev = it.tramos[k - 1], sig = it.tramos[k + 1];
     if (prev) {
       const espera = t.salida - prev.llegada;
-      if (espera >= 60) pasos.append(el("li", { clase: "paso-espera", texto: `Espera ${duracion(espera)}` }));
+      if (espera >= 60) pasos.append(el("li", { clase: "paso-espera", texto: `Espera ${duracion(prev.llegada, t.salida)}` }));
     }
     if (t.tipo === "andar") {
       // La hora de un tramo andando es estimada si lo es la de la guagua a la que se pega

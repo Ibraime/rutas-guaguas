@@ -1100,7 +1100,7 @@ export async function mostrarRuta(vista, ruta, acciones) {
     });
     const chip = chipDe(ti);
     const n = t.paradas.length - 1;
-    cabeceras[ti] = el("div", { clase: "mapa-tramo" }, [chip, ` dirección ${t.destino} · ${n} parada${n === 1 ? "" : "s"} · ${duracion(t.llegada - t.salida)}`]);
+    cabeceras[ti] = el("div", { clase: "mapa-tramo" }, [chip, ` dirección ${t.destino} · ${n} parada${n === 1 ? "" : "s"} · ${duracion(t.salida, t.llegada)}`]);
     lista.append(cabeceras[ti], ol);
   });
   for (const nota of ruta.notas ?? []) {

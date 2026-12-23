@@ -59,7 +59,7 @@ OpenStreetMap (.pbf) ─┘                       datos/mapa/  base map (.pmtile
 | What | Command |
 |---|---|
 | Python: pipeline and reference router (394 tests) | `python -m pytest` (without the real data: `python -m pytest -m "not datos_reales"`) |
-| JavaScript: router, tracking, map drawing, storage… (312 tests, no dependencies) | `node --test app/tests/` |
+| JavaScript: router, tracking, map drawing, storage… (315 tests, no dependencies) | `node --test app/tests/` |
 | End to end in headless Chrome through the DevTools protocol: UI, map, trip tracking on web and Android, offline mode (383 checks) | `node app/herramientas/probar_todo.mjs` |
 | Fast suite / full suite | `python -m pipeline.pruebas [--completa]` |
 
